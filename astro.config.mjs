@@ -4,7 +4,9 @@ import rehypeKatex from "rehype-katex";
 import AstroPWA from "@vite-pwa/astro";
 
 export default defineConfig({
-  site: "https://akash-notex.netlify.app",
+  site: process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://akash-notex.netlify.app",
   integrations: [
     AstroPWA({
       registerType: "autoUpdate",

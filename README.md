@@ -155,7 +155,27 @@ updates existing cards instead of duplicating them.
 
 ## Deploy
 
-Deployed to Netlify from GitHub — pushes to `main` trigger a build.
+### Vercel
+
+Import this repository into Vercel using the Astro framework preset.
+`vercel.json` sets the build command to `npm run build` and the output
+directory to `dist`, so the deployment includes the Pagefind search index.
+The install command uses the lockfile and skips Puppeteer's browser download;
+Puppeteer is only needed for the separate PDF-export commands.
+
+The Astro site URL uses `VERCEL_PROJECT_PRODUCTION_URL` when supplied by
+Vercel, with the existing Netlify URL as a fallback.
+
+To deploy from the command line:
+
+```sh
+npx vercel login
+npx vercel --prod
+```
+
+### Netlify
+
+The existing Netlify deployment builds from GitHub on pushes to `main`.
 
 - Build command: `npm run build`
 - Publish directory: `dist/`
