@@ -1,6 +1,8 @@
 # NotesX
 
-**Live site: <https://akash-notex.netlify.app/>**
+**Live site: <https://notesx-sandy.vercel.app/>**
+
+Existing Netlify site: <https://akash-notex.netlify.app/>.
 
 A static [Astro](https://astro.build/) site for reading MSc study notes in English and Bengali. No backend, no authentication, no database — notes are authored as markdown files, organised by subject and chapter, and built into a static site.
 
