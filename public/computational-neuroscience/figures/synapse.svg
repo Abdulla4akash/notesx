@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 285" role="img" aria-labelledby="title desc">
+  <title id="title">Release and reception of a neurotransmitter</title>
+  <desc id="desc">A spike opens a presynaptic calcium channel. Calcium enters from outside the terminal. A vesicle fuses and releases transmitter into the cleft. The transmitter binds a postsynaptic receptor, allowing ions through the membrane. The example shows sodium entry at an excitatory synapse.</desc>
+  <view id="portrait" viewBox="0 0 250 855"/>
+  <style>
+    :root{--ink:#203b40;--line:#83948c;--membrane:#327979;--cell:#dbefea;--ves:#fdfaf0;--trans:#b55219;--pore:#58548d;--ion:#185f9e;--open:#0f7974;--post:#d9ede5;--charge:#873e1a}
+    @media(prefers-color-scheme:dark){
+      :root{--ink:#f2eee5;--line:#77898a;--membrane:#86c6bd;--cell:#1e3e42;--ves:#26333a;--trans:#ffaf64;--pore:#bdb1fc;--ion:#81cbff;--open:#6ee2d5;--post:#213c3d;--charge:#ffc094}
+    }
+    text{font:500 14px system-ui,sans-serif;fill:var(--ink)}
+    .head{font:600 17px system-ui,sans-serif}
+    .num{fill:var(--membrane);font-weight:750}
+    .label{font:600 14px system-ui,sans-serif}
+    .leader{fill:none;stroke:var(--line);stroke-width:1.3}
+    .ca{fill:var(--ion)}
+    .messenger{fill:var(--trans)}
+    .sodium{fill:var(--pore)}
+    .cell{fill:var(--cell);stroke:var(--membrane);stroke-width:2.5}
+    .arrow{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .two{transform:translate(250px,0)}
+    .three{transform:translate(500px,0)}
+    .vertical{display:none}
+    #portrait:target~.two{transform:translate(0,285px)}
+    #portrait:target~.three{transform:translate(0,570px)}
+    #portrait:target~.vertical{display:inline}
+    #portrait:target~.horizontal{display:none}
+  </style>
+  <defs>
+    <g id="vesicle">
+      <circle r="16.5" fill="var(--ves)" stroke="var(--membrane)" stroke-width="2"/>
+      <g class="messenger"><circle cx="0" cy="-7" r="3.5"/><circle cx="-6" cy="4.5" r="3.5"/><circle cx="6" cy="4.5" r="3.5"/></g>
+    </g>
+    <g id="terminal">
+      <path d="M99 47V58C98 74 39 71 32 116Q27 159 68 159H182Q221 159 218 116C212 71 152 74 151 58V47" class="cell"/>
+    </g>
+    <g id="post">
+      <path d="M19 246V223Q19 211 33 211H217Q231 211 231 223V246" fill="var(--post)" stroke="var(--membrane)" stroke-width="2.5"/>
+      <path d="M20 222Q20 216 33 216H217Q230 216 230 222" stroke="var(--membrane)" opacity=".55" fill="none" stroke-width="1.7"/>
+    </g>
+    <g id="calcium-pore">
+      <path d="M57 148Q64 145 68 151V170Q63 177 57 172ZM75 151Q80 145 86 148V172Q80 177 75 170Z" fill="var(--ion)"/>
+      <path d="M68 159H75" stroke="var(--ves)" stroke-width="4"/>
+    </g>
+    <g id="closed">
+      <path d="M116 225L116 211Q103 187 115 189L125 196L135 189Q147 187 134 211V225Z" fill="var(--pore)" stroke="var(--pore)" stroke-width="2"/>
+      <path d="M125 198V206M125 217V225" stroke="var(--ves)" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="calcium"><path d="M0-5L5 0L0 5L-5 0Z" class="ca"/></g>
+  </defs>
+  <g class="horizontal" stroke="var(--line)" opacity=".48"><path d="M250 7V278M500 7V278"/></g>
+  <g class="vertical" stroke="var(--line)" opacity=".48"><path d="M10 284H240M10 569H240"/></g>
+  <g class="one">
+    <text x="16" y="28" class="head"><tspan class="num">1</tspan><tspan dx="12">Calcium entry</tspan></text>
+    <use href="#terminal"/><use href="#post"/><use href="#closed"/>
+    <path d="M125 49V81M118 74L125 81L132 74" class="arrow" stroke="var(--charge)"/>
+    <text x="59" y="58" text-anchor="middle">Spike</text>
+    <path d="M82 54H115" class="leader"/>
+    <use href="#vesicle" x="85" y="109"/><use href="#vesicle" x="126" y="137"/><use href="#vesicle" x="167" y="106"/>
+    <path d="M204 70V84L181 99" class="leader"/><text x="202" y="62" text-anchor="middle">Vesicle</text>
+    <use href="#calcium-pore"/>
+    <use href="#calcium" x="58" y="188"/><use href="#calcium" x="46" y="177"/><use href="#calcium" x="85" y="180"/>
+    <use href="#calcium" x="54" y="126"/><use href="#calcium" x="89" y="138"/>
+    <path d="M71.5 185V133M65 140L71.5 133L78 140" stroke="var(--ion)" class="arrow"/>
+    <text x="22" y="199" class="label ca">Ca²⁺</text>
+    <text x="125" y="267" text-anchor="middle">Receptor closed</text><path d="M125 232V251" class="leader"/>
+  </g>
+  <g class="two">
+    <text x="16" y="28" class="head"><tspan class="num">2</tspan><tspan dx="12">Vesicle fusion</tspan></text>
+    <path class="cell" d="M99 47V58C98 74 39 71 32 116Q27 159 68 159H110Q122 159 112 147C87 115 163 115 138 147Q128 159 140 159H182Q221 159 218 116C212 71 152 74 151 58V47"/>
+    <use href="#post"/><use href="#closed"/><use href="#calcium-pore"/>
+    <use href="#vesicle" x="85" y="106"/><use href="#vesicle" x="167" y="106"/>
+    <use href="#calcium" x="64" y="132"/><use href="#calcium" x="90" y="133"/><use href="#calcium" x="96" y="147"/>
+    <path d="M125 84V117" class="leader"/>
+    <text x="125" y="76" text-anchor="middle">Fusion</text>
+    <g class="messenger">
+      <circle cx="121" cy="140" r="3.8"/><circle cx="129" cy="151" r="3.8"/><circle cx="115" cy="167" r="3.8"/>
+      <circle cx="138" cy="176" r="3.8"/><circle cx="151" cy="166" r="3.8"/><circle cx="102" cy="186" r="3.8"/>
+    </g>
+    <path d="M125 161V181M120 176L125 181L130 176" stroke="var(--trans)" class="arrow"/>
+    <path d="M157 173H175" class="leader"/><text x="181" y="178">Cleft</text>
+    <path d="M99 193L75 221V250" class="leader"/>
+    <text x="125" y="267" text-anchor="middle">Neurotransmitter</text>
+  </g>
+  <g class="three">
+    <text x="16" y="28" class="head"><tspan class="num">3</tspan><tspan dx="12">Receptor binding</tspan></text>
+    <use href="#terminal"/><use href="#post"/>
+    <use href="#vesicle" x="85" y="107"/><use href="#vesicle" x="167" y="107"/>
+    <path d="M57 148Q72 145 85 148V171Q71 179 57 171Z" fill="var(--ion)"/>
+    <path d="M71 147V154M71 167V174" stroke="var(--ves)" stroke-width="2.5"/>
+    <text x="125" y="143" text-anchor="middle">Presynaptic</text>
+    <path d="M106 226V209Q94 186 104 189L113 198L118 192V226ZM132 192L137 198L146 189Q156 186 144 209V226H132Z" class="sodium"/>
+    <path d="M119 213H131" stroke="var(--ves)" stroke-width="9"/>
+    <g class="messenger">
+      <circle cx="112" cy="190" r="4.25"/><circle cx="138" cy="190" r="4.25"/><circle cx="192" cy="168" r="3.7"/><circle cx="90" cy="180" r="3.7"/>
+    </g>
+    <path d="M125 190V240M118 233L125 240L132 233" stroke="var(--pore)" class="arrow"/>
+    <circle cx="125" cy="177" r="4.5" class="sodium"/><text x="136" y="180" class="label sodium">Na⁺</text>
+    <text x="174" y="201" text-anchor="middle">Open</text><path d="M147 203L152 200" class="leader"/>
+    <text x="125" y="267" text-anchor="middle">Postsynaptic ion flow</text>
+  </g>
+</svg>

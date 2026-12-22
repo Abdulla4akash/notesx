@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomy of a myelinated multipolar neuron</title>
+  <desc id="desc">Dendrites branch from the soma, which surrounds the nucleus. An initial segment connects the soma to the axon. Myelin sheaths are separated by exposed nodes. The axon branches into terminals.</desc>
+  <view id="portrait" viewBox="0 0 340 760"/>
+  <view id="test" viewBox="0 0 760 340"/>
+  <view id="portrait-test" viewBox="0 0 340 760"/>
+  <style>
+    :root{--ink:#263d43;--line:#688084;--branch:#226b71;--fine:#327c81;--core:#164e59;--warm:#a04625;--flow:#9c4420}
+    @media(prefers-color-scheme:dark){
+      :root{--ink:#eee9dd;--line:#a4b6b6;--branch:#71bebb;--fine:#85c9c7;--core:#c1e4e2;--warm:#efab79;--flow:#f2b581}
+    }
+    text{font:600 16px system-ui,sans-serif;fill:var(--ink)}
+    .line{fill:none;stroke:var(--line);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+    .dot{fill:var(--ink)}
+    .signal{fill:var(--flow);font:italic 17px Georgia,serif}
+    .portrait{display:none}
+    #portrait:target~.art,#portrait-test:target~.art{transform:translate(340px,0) rotate(90deg)}
+    #portrait:target~.landscape,#test:target~.landscape,#portrait-test:target~.landscape{display:none}
+    #portrait:target~.portrait{display:inline}
+    .portrait text{font-size:15px}
+  </style>
+  <defs>
+    <radialGradient id="body" cx=".46" cy=".45" r=".57">
+      <stop stop-color="#c9ebe2"/><stop offset=".75" stop-color="#7fc7bf"/><stop offset="1" stop-color="#409496"/>
+    </radialGradient>
+    <linearGradient id="wrap" x2="0" y2="1">
+      <stop stop-color="#367e87"/><stop offset=".15" stop-color="#7db9bb"/><stop offset=".38" stop-color="#c9e4dc"/><stop offset=".68" stop-color="#87c1be"/><stop offset="1" stop-color="#377f89"/>
+    </linearGradient>
+    <radialGradient id="nucleus" cx=".32" cy=".26" r=".75">
+      <stop stop-color="#fce3af"/><stop offset="1" stop-color="#da9150"/>
+    </radialGradient>
+    <g id="sheath">
+      <path d="M0 0Q0-16 9-16H71C85-16 85 16 71 16H9Q0 16 0 0Z" fill="url(#wrap)" stroke="#286a72" stroke-width="1.5"/>
+      <ellipse cx="9" rx="8.5" ry="15.6" fill="#cde8df" stroke="#397a7e" stroke-width="1.2"/>
+      <ellipse cx="9" rx="6.4" ry="12" fill="#7bb8b7" stroke="#33797e"/>
+      <ellipse cx="9" rx="4.4" ry="8.6" fill="#d5e9df" stroke="#47888b"/>
+      <path d="M-1 0H9" fill="none" stroke="#b25d2d" stroke-width="7.4"/>
+      <path d="M-1-1H9" fill="none" stroke="#ffd090" stroke-width="3"/>
+      <path d="M23-8H72" stroke="white" opacity=".52" stroke-width="2" stroke-linecap="round"/>
+      <path d="M68-15C78-13 78 13 68 15M64-15C74-13 74 13 64 15" fill="none" stroke="#45858a" opacity=".75"/>
+    </g>
+    <g id="bouton">
+      <path d="M-6 0C-5-3-1-6 3-4C7-2 7 3 3 5C-1 6-5 3-6 0Z" fill="#df9b59" stroke="var(--warm)" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g class="art">
+    <!-- Distal twigs and short side branches taper towards their ends. -->
+    <g fill="none" stroke="var(--fine)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M95 94Q68 95 52 75L35 69M59 82Q53 84 32 81L17 87M79 91Q76 70 62 62L59 53M109 80Q94 72 91 56L83 51M119 98Q118 71 126 62L125 49M126 62L141 53"/>
+      <path d="M162 84Q145 70 150 50L143 35M150 51Q164 48 163 29L176 16M190 75Q181 49 187 39L185 24M187 39Q206 28 207 14M201 89Q214 78 209 61L215 43M210 74L218 68L224 57"/>
+      <path d="M249 106Q253 98 265 92L274 78M264 93Q273 96 291 82L300 84M284 102L305 104L314 99M293 103L300 119L318 124M267 113L285 125"/>
+      <path d="M124 147Q88 129 65 131Q47 117 26 121M70 131L48 139L29 139M105 136Q99 116 82 115L72 107M90 159L58 157L44 166L21 162M58 157L43 150M85 161Q60 170 56 184L30 191M60 177L40 177"/>
+      <path d="M125 212Q91 212 66 206L48 215L22 214M72 207Q56 194 43 200M89 228Q74 244 50 238L31 248M70 240Q73 255 51 266L31 267M87 229L103 249L90 269L87 282M104 245L122 255"/>
+      <path d="M138 266Q125 279 127 302L119 318M129 289Q115 278 108 291L99 302M162 265Q150 298 155 305L145 323M154 303L174 315M187 242Q177 265 192 276L186 296M191 277L207 287"/>
+      <path d="M247 227Q242 249 257 259L261 267M249 250L238 260M271 221Q283 216 292 208L300 207M278 222L286 233L302 240"/>
+    </g>
+    <g stroke="var(--branch)" stroke-linecap="round" fill="none">
+      <path stroke-width="4" d="M160 118Q135 115 116 96Q107 89 89 94M121 99L109 79M185 108L162 84M189 95L190 73M188 96L203 87M238 130L250 105M247 119L284 102M164 157Q127 151 113 154L84 161M132 152L104 135M143 201L125 212Q104 213 86 231M169 235Q147 250 136 269M171 231L160 271M187 218L185 250M235 206L248 229M239 210Q259 219 280 223"/>
+      <path stroke-width="7.5" d="M197 155Q184 126 151 116M211 134Q192 119 189 92M222 141Q232 134 243 121M184 167L150 155M186 182Q169 190 140 203M202 194Q179 211 168 239M228 192Q237 213 250 215"/>
+    </g>
+    <!-- One continuous axon, with the initial segment proximal to all sheaths. -->
+    <path d="M233 171C257 167 268 170 287 170H615" stroke="var(--warm)" fill="none" stroke-width="9"/>
+    <path d="M235 170H615" stroke="#eab475" fill="none" stroke-width="5"/>
+    <path d="M270 170H316" fill="none" stroke="#b75f32" stroke-width="9"/>
+    <path d="M268 168H316" fill="none" stroke="#f7be82" stroke-width="2.2"/>
+    <g fill="none" stroke="#9d482c" stroke-width="1.5">
+      <path d="M274 165V175M280 165V175M286 165V175M292 165V175M298 165V175M304 165V175M310 165V175"/>
+    </g>
+    <use href="#sheath" x="332" y="170"/><use href="#sheath" x="426" y="170"/><use href="#sheath" x="520" y="170"/>
+    <path d="M154 116Q182 121 192 137Q190 115 188 98Q203 134 216 138Q229 135 248 117Q236 137 241 152Q249 165 272 166V174Q251 174 240 184Q233 201 253 216Q232 209 224 200Q210 195 196 206Q185 214 167 241Q181 210 187 191Q177 187 143 204Q171 182 183 172Q181 165 149 155Q185 160 192 151Q193 137 154 116Z" fill="url(#body)" stroke="var(--branch)" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="none" stroke="#24747a" stroke-linecap="round" stroke-width="1.5" opacity=".8">
+      <path d="M203 147Q218 138 229 150M200 142Q210 137 220 140M192 178Q196 192 207 192M194 174Q198 188 209 188M230 181L236 174M233 164L236 169M215 193L227 189"/>
+    </g>
+    <circle cx="214" cy="167" r="15.7" fill="url(#nucleus)" stroke="#9b582d" stroke-width="1.6"/>
+    <circle cx="219" cy="164" r="5.4" fill="#a45a30"/><path d="M202 166Q203 156 213 155" fill="none" stroke="#fff1cb" stroke-width="2" stroke-linecap="round"/>
+    <g stroke="var(--warm)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="6" d="M603 170C626 170 641 161 650 140S668 111 680 100M616 170Q640 172 653 194Q667 215 678 218"/>
+      <path stroke-width="3.5" d="M649 143Q648 108 639 95L639 74M657 126Q674 133 699 116L722 114M675 105Q681 89 696 84L710 65M692 85L728 85M655 194Q667 175 691 173L721 158M692 173L714 189L733 189M672 216Q698 231 722 223M675 219Q679 242 695 252L705 270M693 249L730 256M643 181Q639 214 650 234L649 255"/>
+    </g>
+    <use href="#bouton" transform="translate(639 73) rotate(-90)"/><use href="#bouton" transform="translate(711 65) rotate(-52)"/>
+    <use href="#bouton" x="728" y="85"/><use href="#bouton" x="723" y="114"/><use href="#bouton" x="722" y="158"/>
+    <use href="#bouton" x="734" y="189"/><use href="#bouton" x="723" y="223"/><use href="#bouton" x="731" y="256"/>
+    <use href="#bouton" transform="translate(705 270) rotate(54)"/><use href="#bouton" transform="translate(649 256) rotate(90)"/>
+  </g>
+  <g class="landscape">
+    <g class="line"><path d="M25 38H108L144 113M247 33V57L228 148M405 101V118L389 150M513 56V77L520 112L514 160M678 34V46L703 60M216 301V176M354 266V237L304 178M584 254V228L609 178"/></g>
+    <g class="dot"><circle cx="144" cy="113" r="2.6"/><circle cx="228" cy="148" r="2.6"/><circle cx="389" cy="150" r="2.6"/><circle cx="514" cy="160" r="2.6"/><circle cx="703" cy="60" r="2.6"/><circle cx="216" cy="176" r="2.6"/><circle cx="304" cy="178" r="2.6"/><circle cx="609" cy="178" r="2.6"/></g>
+    <text x="24" y="29">Dendrites</text>
+    <g text-anchor="middle">
+      <text x="247" y="25">Soma</text><text x="405" y="92">Myelin</text><text x="514" y="46">Node of Ranvier</text><text x="679" y="25">Axon terminals</text>
+      <text x="217" y="321">Nucleus</text><text x="354" y="288">Initial segment</text><text x="584" y="276">Axon</text>
+      <text class="signal" x="464" y="241">Spike direction</text>
+    </g>
+    <path d="M386 214H542M533 208L542 214L533 220" stroke="var(--flow)" stroke-width="2" fill="none"/>
+  </g>
+  <g class="portrait">
+    <g class="line"><path d="M10 31H53L86 96M325 244H284L194 224M12 239H50L165 216M229 348H208L179 300M75 369H149M96 433H121L160 420M75 591H119L161 610M292 612V622L271 636"/></g>
+    <g class="dot"><circle cx="86" cy="96" r="2.7"/><circle cx="194" cy="224" r="2.7"/><circle cx="165" cy="216" r="2.7"/><circle cx="179" cy="300" r="2.7"/><circle cx="149" cy="369" r="2.7"/><circle cx="160" cy="420" r="2.7"/><circle cx="161" cy="610" r="2.7"/><circle cx="271" cy="636" r="2.7"/></g>
+    <text x="8" y="23">Dendrites</text><text x="281" y="238">Soma</text><text x="8" y="230">Nucleus</text>
+    <text x="237" y="345">Initial</text><text x="237" y="363">segment</text>
+    <text x="13" y="374">Myelin</text><text x="13" y="433">Node of</text><text x="13" y="452">Ranvier</text>
+    <text x="27" y="594">Axon</text><text x="275" y="582" text-anchor="middle">Axon</text><text x="275" y="601" text-anchor="middle">terminals</text>
+    <text class="signal" x="232" y="451">Spike</text><text class="signal" x="232" y="471">direction</text>
+    <path d="M215 394V531M209 522L215 531L221 522" stroke="var(--flow)" stroke-width="2" fill="none"/>
+  </g>
+</svg>
