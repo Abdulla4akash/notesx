@@ -18,7 +18,7 @@ A static [Astro](https://astro.build/) site for reading MSc study notes in Engli
 | Transforming Text Into Meaning | COMP64702 | 20 |
 | Advanced Topics in Machine Learning | COMP64802 | 20 |
 | Cognitive Robotics and Computer Vision | COMP64301 | 7 |
-| Masters Project | COMP66060 | — |
+| Masters Project · Build TrafficTwin | COMP66060 | 18 |
 | Reinforcement Learning | *self-learning* | 7 |
 
 ## Features
@@ -184,3 +184,19 @@ The existing Netlify deployment builds from GitHub on pushes to `main`.
 
 Both are already set in `netlify.toml`, so importing the repo needs no extra
 configuration.
+
+## COMP66060 teaching lab
+
+The nine English and Bengali lessons use the synthetic example in
+[labs/traffictwin](labs/traffictwin). The browser replay, starter exercises
+and worked solution share one Python implementation. After editing it, run
+
+```sh
+(cd labs/traffictwin && python3 -B -m unittest)
+python3 scripts/package-traffictwin.py
+python3 scripts/package-traffictwin.py --check
+```
+
+The script packages only the listed lab files and writes the JSON used by
+the replay. Keep the exercise functions in sync with the worked snippets in
+both languages. The optional SUMO exercise uses local command-line tools.

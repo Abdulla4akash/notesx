@@ -1,0 +1,194 @@
+---
+import replay from "../../data/traffictwin.json";
+
+const tasks = replay.per_task["0"];
+const start = 2;
+const first = tasks[start];
+const names = { ingress: "Ingress", batch: "Batch", per_task: "Per task", round_robin: "Round robin" };
+---
+
+<section class="lab" id="replay" aria-labelledby="replay-title" data-pagefind-ignore>
+  <div class="panel-top">
+    <h2 id="replay-title">Task replay</h2>
+    <label class="policy">Policy
+      <select data-policy>
+        {Object.entries(names).map(([id, label]) => <option value={id} selected={id === "per_task"}>{label}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <svg class="street" viewBox="0 0 450 129" fill="none" aria-hidden="true">
+    <rect x="0" y="64" width="450" height="40" rx="6" class="asphalt" />
+    <path d="M0 84H450" stroke="var(--muted)" opacity=".45" stroke-width="1.5" stroke-dasharray="10 9" />
+    <path d="M0 68H450M0 100H450" stroke="var(--muted)" stroke-width="1" opacity=".5" />
+    <g stroke="var(--muted)" stroke-width="2">
+      <path d="M25 38V63M425 38V63" />
+    </g>
+    <path data-hop d="M399 25H51" stroke="var(--subject-accent)" stroke-width="2" stroke-dasharray="6 5"/>
+    <path data-link d="M425 42 Q425 54 385 68" stroke="var(--accent-strong)" stroke-width="2.5" stroke-linecap="round" />
+    {["A","B"].map((name,i) => (
+      <g transform={`translate(${i ? 425 : 25},25)`} class="tower" data-site={name} data-active={first.execution === name ? "yes":"no"}>
+        <rect x="-20" y="-18" width="40" height="36" rx="8" stroke-width="1.5" />
+        <text text-anchor="middle" y="6" font-size="18" font-weight="700">{name}</text>
+      </g>
+    ))}
+    <rect x="148" y="10" width="154" height="30" rx="15" fill="var(--surface)" />
+    <text data-route text-anchor="middle" x="225" y="30" fill="var(--foreground)" font-size="15" font-weight="600">B → A · forwarded</text>
+    {tasks.map(({x, car}, i) => (
+      <g class="car" transform={`translate(${25+4*x},84)`} data-car={i} data-active={i === start ? "yes":"no"}>
+        <rect x="-17" y="-13" width="34" height="26" rx="9" class="halo" />
+        <rect x="-14" y="-8" width="28" height="16" rx="5" fill="currentColor"/>
+        <path d="M-7-6h11l3 3v6L4 6H-7l-3-3v-6Z" fill="var(--surface)"/>
+        <rect x="-6" y="-6.5" width="9" height="13" rx="1.5" fill="currentColor" />
+        <path d="M11-5v2m0 6v2" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/>
+        <text text-anchor="middle" y="38" fill="currentColor" font-size="14">{car}</text>
+      </g>
+    ))}
+  </svg>
+
+  <div class="controls">
+    <div class="steps" role="group" aria-label="Step through tasks">
+      <span>Task</span>
+      {tasks.map((task,i) => (
+        <button type="button" data-step={i} aria-pressed={i === start ? "true" : "false"} aria-label={`Task ${i+1}, ${task.car}`}>{i+1}</button>
+      ))}
+    </div>
+    <label class="delay"><input data-cost type="checkbox" /> +10 ms forwarding</label>
+  </div>
+
+  <div class="queues">
+    <span class="queue-caption">Work remaining after this task</span>
+    {(["a", "b"] as const).map(site => (
+      <div class="queue">
+        <span>{site.toUpperCase()}</span>
+        <div class="track"><div data-work={site} style={`width:${100*first[site]/first.deadline}%`}></div></div>
+        <span data-value={site}>{first[site]} ms</span>
+      </div>
+    ))}
+  </div>
+  <div class="readout" aria-live="polite" aria-atomic="true">
+    <strong data-verdict>oak is on time · 60 ms</strong>
+    <span data-count>3 of 3 on time so far</span>
+    <p data-detail>30 ms waiting + 30 ms service. Both queues held 30 ms, so A won the tie.</p>
+  </div>
+  <noscript><p>The diagram shows the third task with per-task dispatch. Lesson 5 includes the full trace.</p></noscript>
+</section>
+
+<script>
+  import replay from "../../data/traffictwin.json";
+
+  const panel = document.querySelector<HTMLElement>("#replay");
+  if (panel) {
+    const get = <T extends Element = HTMLElement>(selector: string) => panel.querySelector<T>(selector)!;
+    const policy = get<HTMLSelectElement>("[data-policy]");
+    const cost = get<HTMLInputElement>("[data-cost]");
+    const buttons = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-step]"));
+    let index = buttons.findIndex((button) => button.getAttribute("aria-pressed") === "true");
+
+    function render() {
+      const key = policy.value as keyof typeof replay;
+      const rows = replay[key][cost.checked ? "10" : "0"];
+      const row = rows[index];
+      const before = rows[index - 1] || { a: 0, b: 0 };
+      const moved = row.execution && row.execution !== row.ingress;
+      const ingressX = row.ingress === "A" ? 25 : 425;
+      const dest = row.execution || row.target;
+      get("[data-link]").setAttribute("d", `M${ingressX} 42 Q${ingressX} 54 ${25+4*row.x} 68`);
+      get("[data-hop]").setAttribute("opacity", moved ? "1" : "0");
+      get("[data-route]").textContent = !row.execution ? `${row.target} declined`
+        : moved ? `${row.ingress} → ${dest} · forwarded` : `Stays at ${dest}`;
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        get(`[data-car="${i}"]`).dataset.active = i === index ? "yes" : "no";
+      });
+      for (const site of ["a", "b"] as const) {
+        const label = site.toUpperCase();
+        get(`[data-site="${label}"]`).dataset.active = row.execution === label ? "yes" : "no";
+        get(`[data-work="${site}"]`).style.width = 100 * row[site] / row.deadline + "%";
+        get(`[data-value="${site}"]`).textContent = row[site] + " ms";
+      }
+      const reason = {
+        batch: "The whole batch targets A.",
+        ingress: `${row.ingress} is the nearest site.`,
+        per_task: before.a === before.b
+          ? `Both queues held ${before.a} ms, so A won the tie.`
+          : `${row.target} had less work waiting.`,
+        round_robin: `It was ${row.target}’s turn in the rotation.`,
+      }[key];
+      const extra = moved && cost.checked ? " + 10 ms forwarding" : "";
+      const detail = row.execution
+        ? `${row.wait} ms waiting + ${row.work} ms service${extra}. ${reason}`
+        : `${reason} ${row.target} already held ${row.wait} ms of work, so the ${row.deadline} ms gate refused the job.`;
+      get("[data-verdict]").textContent = row.execution
+        ? `${row.car} is ${row.met ? "on time" : "late"} · ${row.latency} ms`
+        : `${row.car} was refused`;
+      get("[data-count]").textContent = `${row.hits} of ${index+1} on time${index < rows.length-1 ? " so far" : ""}`;
+      get("[data-detail]").textContent = detail;
+    }
+    buttons.forEach((button, i) => button.addEventListener("click", () => { index = i; render(); }));
+    policy.addEventListener("change", render);
+    cost.addEventListener("change", render);
+    render();
+  }
+</script>
+
+<style>
+  .lab {
+    scroll-margin-top: 5rem;
+    min-width: 0;
+    padding: clamp(.85rem, 2vw, 1.45rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    font: .85rem/1.45 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+  .panel-top,.policy,.steps,.controls,.delay,.readout { display: flex; align-items: center; }
+  .panel-top,.controls,.readout { justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  h2 { font-family: Charter,"Iowan Old Style",Palatino,Georgia,serif; margin: 0; font-size: 1.35rem; }
+  .policy,.steps,.delay { gap: .5rem; font-size: .8rem; color: var(--muted); }
+  .policy select,.steps button { font: inherit; color: var(--foreground); background: var(--surface); border: 1px solid var(--border-strong); cursor:pointer; }
+  .policy select { min-height: 2.3rem; border-radius: .45rem; padding: 0 .4rem; font-weight: 600; }
+  .street { width: 100%; height: auto; display: block; margin: .8rem 0; }
+  .asphalt { fill: color-mix(in srgb, var(--border) 55%, var(--surface-raised)); }
+  .tower rect { fill:var(--surface-raised); stroke:var(--border-strong); }
+  .tower text { fill:var(--foreground); }
+  .tower[data-active="yes"] rect { fill:var(--subject-tint); stroke:var(--subject-accent); }
+  .tower[data-active="yes"] text { fill:var(--subject-accent); }
+  .car { color: var(--muted); }
+  .halo { fill: none; }
+  .car[data-active="yes"] { color: var(--subject-accent); font-weight:700; }
+  .car[data-active="yes"] .halo { stroke:var(--subject-accent); stroke-width:1.5; fill:var(--surface); }
+  .steps { gap: .32rem; }
+  .steps span { margin-right: .2rem; }
+  .steps button { min-height: 2.2rem; width: 2.2rem; font-weight: 600; border-radius: .45rem; }
+  .steps button:hover { border-color: var(--subject-accent); }
+  .steps [aria-pressed="true"] { background: var(--subject-accent); color:var(--background); border-color:var(--subject-accent); }
+  .delay { cursor: pointer; min-height: 2.2rem; }
+  .delay input { accent-color:var(--subject-accent); width:1rem; height:1rem; margin:0; }
+  .queues { margin: 1rem 0; display:grid; gap:.4rem; }
+  .queue-caption { color:var(--muted); font-size:.78rem; }
+  .queue { display:grid; align-items:center; gap:.65rem; grid-template-columns: 1rem 1fr 3.4rem; font-size:.82rem; font-weight:600; }
+  .queue > span:last-child { text-align:right; font-weight:500; }
+  .track { border-radius:.23rem; height:.62rem; background:var(--surface-raised); overflow:hidden; position:relative; }
+  .track::after { content:""; position:absolute; inset-block:0; left:calc(50% - 1px); width:2px; background:var(--surface); }
+  [data-work] { height:100%; background:var(--subject-accent); }
+  [data-work="b"] { background:var(--accent); }
+  .readout { padding-top:.8rem; border-top:1px solid var(--border); gap:.25rem .6rem; }
+  .readout span { font-size:.8rem; color:var(--accent-strong); font-weight:600; }
+  .readout p { flex:1 1 100%; color:var(--muted); margin:0; min-height:2.9em; font-size:.82rem; }
+  @media(max-width: 22rem) {
+    h2 { font-size: 1.12rem; }
+    .policy { gap: .25rem; }
+    .policy select { max-width: 6.4rem; }
+  }
+  @media(prefers-reduced-motion:no-preference) { [data-work] { transition: width .17s ease; } }
+  @media(max-width: 29rem) {
+    .policy { font-size: .78rem; }
+    .steps { gap:.42rem; }
+    .steps button { min-height:2.5rem; width:2.5rem; }
+    .readout p { min-height:4.35em; }
+  }
+</style>

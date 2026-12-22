@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import LessonTools from "../../../../components/comp66060/LessonTools.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import {
   getChapterSlug,
@@ -77,7 +78,7 @@ const readingTime = (() => {
   lang={language}
   hue={hue}
 >
-  <main class="site-main note-page">
+  <main class:list={["site-main note-page", { "traffic-lesson": subject.slug === "comp66060" }]}>
     <header class="note-header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -133,6 +134,7 @@ const readingTime = (() => {
             <span class="pill disabled" aria-disabled="true">{"BN"}</span>
           )
         }
+        {subject.slug === "comp66060" && <LessonTools lang={language} />}
       </div>
     </header>
 

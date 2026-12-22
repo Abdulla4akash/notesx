@@ -1,0 +1,106 @@
+---
+interface Props {
+  lang: "en" | "bn";
+}
+
+const { lang } = Astro.props;
+---
+
+<a class="button lab-download" href="/comp66060/traffictwin-lab.zip" download>
+  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"></path>
+  </svg>
+  {lang === "bn" ? "ল্যাব ডাউনলোড" : "Download lab"}
+</a>
+
+<script>
+  const lesson = document.querySelector(".traffic-lesson");
+  if (lesson && navigator.clipboard?.writeText) {
+    const bn = document.documentElement.lang === "bn";
+    for (const pre of lesson.querySelectorAll<HTMLPreElement>(".note-content pre")) {
+      const code = pre.querySelector("code");
+      if (!code) continue;
+      const bar = document.createElement("div");
+      bar.className = "snippet-tools";
+      const type = document.createElement("span");
+      const language = pre.dataset.language || "";
+      type.textContent = ({ sh: "Terminal", shell: "Terminal", bash: "Terminal", python: "Python", csv: "CSV" } as Record<string, string>)[language] || language;
+      const button = document.createElement("button");
+      button.type = "button";
+      const label = bn ? "কপি করুন" : "Copy";
+      button.textContent = label;
+      button.setAttribute("aria-live", "polite");
+      let timer: number;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent || "");
+          button.textContent = bn ? "কপি হয়েছে" : "Copied";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          button.textContent = bn ? "নির্বাচিত" : "Selected";
+        }
+        clearTimeout(timer);
+        timer = window.setTimeout(() => { button.textContent = label; }, 2000);
+      });
+      bar.append(type, button);
+      pre.before(bar);
+    }
+  }
+</script>
+
+<style>
+  .lab-download { gap:.45rem; margin-left: auto; font-size:.95rem; }
+  @media(max-width: 24rem) {
+    .lab-download { margin-left: 0; }
+  }
+</style>
+<style is:global>
+  .traffic-lesson .note-layout { grid-template-columns:minmax(0,1fr); }
+  .traffic-lesson .note-content, .traffic-lesson .note-toc { min-width:0; }
+  .traffic-lesson .note-content { overflow-wrap:anywhere; }
+  .traffic-lesson .note-content :where(h2,h3) { scroll-margin-top:4.8rem; }
+  .traffic-lesson .note-content table { width:100%; overflow-wrap:normal; }
+  .traffic-lesson .note-content table :not(pre)>code { overflow-wrap:break-word; }
+  .traffic-lesson .snippet-tools {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid var(--border);
+    border-bottom:0;
+    border-radius:6px 6px 0 0;
+    padding:.2rem .55rem .2rem 1rem;
+    background:var(--surface-raised);
+    color:var(--muted);
+    font: 600 .78rem/1.4 system-ui, sans-serif;
+  }
+  .traffic-lesson .note-content .snippet-tools + pre {
+    margin-top:0;
+    border-radius:0 0 6px 6px;
+  }
+  .traffic-lesson .snippet-tools button {
+    color:var(--accent-strong);
+    font:inherit;
+    border:1px solid transparent;
+    background:none;
+    cursor:pointer;
+    border-radius:.4rem;
+    padding:.4rem .55rem;
+  }
+  .traffic-lesson .snippet-tools button:hover { border-color:var(--border-strong); background:var(--surface); }
+  @media(min-width:64rem) and (max-width:76rem) {
+    .traffic-lesson .note-toc {
+      position:static;
+      width:auto;
+      margin-bottom:1.5rem;
+      max-height:none;
+    }
+    .traffic-lesson .note-toc-list { display:flex; flex-wrap:wrap; }
+  }
+  @media print {
+    .traffic-lesson .snippet-tools, .traffic-lesson .lab-download {display:none;}
+  }
+</style>

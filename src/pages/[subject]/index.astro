@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import ProjectGuide from "../../components/comp66060/ProjectGuide.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { allSubjects } from "../../config/subjects";
 import { getPdfEntriesForSubject, groupChapters, notesForSubject } from "../../lib/notes";
@@ -37,6 +38,10 @@ const counts = decorated.reduce<Record<string, number>>((acc, chapter) => {
       <span>{subject.code}</span>
     </nav>
 
+    {subject.slug === "comp66060" && chapters.length ? (
+      <ProjectGuide chapters={chapters} />
+    ) : (
+    <>
     <header class="page-header subject-header">
       <p class="eyebrow">{subject.code}</p>
       <h1>{subject.name}</h1>
@@ -103,5 +108,7 @@ const counts = decorated.reduce<Record<string, number>>((acc, chapter) => {
         </ol>
       )
     }
+    </>
+    )}
   </main>
 </BaseLayout>
