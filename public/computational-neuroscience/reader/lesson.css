@@ -86,7 +86,7 @@
 .cn-course {
   color: var(--cn-ink); font: .9rem/1.5 var(--cn-sans);
   & summary { cursor: pointer; font-weight: 600; }
-  & summary span { color: var(--cn-dim); font-size: .79rem; margin-left: .54rem; font-variant-numeric: tabular-nums; }
+  & summary span { white-space: nowrap; color: var(--cn-dim); font-size: .79rem; margin-left: .54rem; font-variant-numeric: tabular-nums; }
   & nav ol { list-style: none; margin: 0; padding: 0 !important; }
   & nav li, & nav li a { display: grid; grid-template-columns: 1.65rem 1fr auto; column-gap: .17rem; align-items: baseline; }
   & nav li { font-size: .87rem; padding: .48rem 0 !important; margin: 0 !important; color: var(--cn-dim); }
@@ -187,6 +187,9 @@
 @media (max-width: 580px) {
   .note-page:has(.cn-course) {
     padding-top: 1.2rem;
+    & .note-header h1 { font-size: clamp(1.9rem, 10.7vw, 2.4rem); }
+    & .note-content .cn-course summary span { display: block; margin: .2rem 0 0; }
+    & .katex-display { padding-inline: 0; }
     & .breadcrumb { gap: .28rem; font-size: .77rem; }
     & .note-content table { font-size: clamp(.78rem, 3.5vw, .94rem); }
     & .note-content :is(th,td) { padding: .55rem .3rem; }
@@ -210,4 +213,50 @@
 @media print {
   .cn-course, .cn-progress, .cn-labels, .cn-end, .cn-presets, .cn-anchor { display: none !important; }
   .cn-experiment { break-inside: avoid; }
+}
+
+/* Lessons 02–15. Static pictures remain readable without the interactive module. */
+.cn-figure.cn-live { padding: 0; border: 0; }
+.cn-experiment.cn-interactive { margin: 0; }
+.cn-interactive {
+  & .cn-lab-title { row-gap: .23rem; }
+  & .cn-presets { margin-block: .9rem; }
+  & .cn-presets button, & .cn-bitset button { min-height: 2.55rem; }
+  & :is(button, input) { scroll-margin: 9.5rem 0 2rem; }
+  & :is(button, input):focus-visible { outline: 2px solid var(--cn-a); outline-offset: 3px; }
+  & .cn-variables { display: grid; gap: .3rem; }
+  & .cn-parameter {
+    display: grid; align-items: center; column-gap: .7rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  & input { accent-color: var(--cn-a); cursor: pointer; }
+  & input[type="range"] { margin: 0; width: 100%; height: 2.1rem; grid-row: 2; grid-column: 1/-1; }
+  & output { text-align: end; font-weight: 600; }
+  & .cn-bitset { display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; margin: .4rem 0; }
+  & .cn-bitset button {
+    font: 600 .9rem/1 var(--cn-sans); color: var(--cn-ink); background: var(--background);
+    cursor: pointer; border: 1px solid var(--border-strong); border-radius: 4px;
+    &[aria-pressed="true"] { color: var(--background); background: var(--cn-b); border-color: var(--cn-b); }
+  }
+  & .cn-reverse { display: flex; gap: .6rem; align-items: center; min-height: 2.6rem; cursor: pointer; }
+  & .cn-reverse input { width: 1.15rem; height: 1.15rem; margin: 0; }
+  & .cn-chart { display: block; width: 100%; height: auto; max-width: none; margin: .85rem 0 .7rem; overflow: visible; }
+  & .cn-measurements { border-top: 1px solid var(--border); padding-top: .85rem; }
+  & .cn-measurements dl { margin: 0; display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; }
+  & .cn-measurements dt { color: var(--cn-dim); font-size: .8rem; }
+  & .cn-measurements dd { font-size: 1.08rem; font-weight: 650; margin: .12rem 0 0; color: var(--cn-a); }
+  & .cn-measurements p { margin: .62rem 0 0; font-size: .89rem; line-height: 1.45; }
+}
+@media (min-width: 610px) {
+  .cn-interactive .cn-parameter {
+    grid-template-columns: 14rem minmax(3rem,1fr) 6.2rem;
+    & input[type="range"] { grid-row: auto; grid-column: auto; }
+  }
+}
+@media (max-width: 480px) {
+  .cn-interactive { font-size: .9rem; }
+  .cn-interactive .cn-bitset { grid-template-columns: repeat(4, 1fr); }
+  .cn-interactive .cn-measurements dd { font-size: .99rem; }
+  .note-page:has([data-chapter="12"]) .note-content :is(td,th):not(:first-child) { padding-inline: .12rem; text-align: center; }
+  .note-page:has([data-chapter="11"]) .note-content :is(td,th):first-child { width: 45%; }
 }
