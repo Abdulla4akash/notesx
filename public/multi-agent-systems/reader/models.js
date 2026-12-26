@@ -24,3 +24,13 @@ export function stopping(p, k) {
   const fixed = 1 - ((1 - mix) * majority(low, p) + mix * majority(low + 2, p));
   return { error, mean, fixed, low, mix };
 }
+
+export function debate(p, pull, rounds) {
+  // Propagate the mean, since the conditional expectation is affine.
+  const shares = [p];
+  for (let t = 0; t < rounds; t++) {
+    const current = shares.at(-1);
+    shares.push(current + pull * (1 - current));
+  }
+  return shares;
+}

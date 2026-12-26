@@ -71,4 +71,17 @@ export const labs = {
            line(rows.map(r => [r.mean, r.fixed]), "alt", "Fixed mix")], [dot(a.mean, a.error), dot(a.mean, a.fixed, "alt")]));
     }
   },
+  4: {
+    title: "Who revises?", model: "Copying with a valid cue",
+    controls: [slider("Initial share", 0, 1, 0.1), slider("Valid cue", 0, 0.5, 0.05), slider("Rounds", 0, 10, 1)],
+    presets: [["Check", 0.6, 0.1, 2], ["Copy only", 0.6, 0, 6], ["Minority", 0.2, 0.2, 5]],
+    view(p, pull, rounds) {
+      const path = m.debate(p, pull, 10);
+      return chart({ Initial: pct(p), Expected: pct(path[rounds]), Rounds: rounds },
+        "The mean across repeated teams can stay fixed while individual teams converge.",
+        panel("Revision round", "Expected correct share", [0, 2, 4, 6, 8, 10], unit,
+          [line(path.map((v, i) => [i, v]), "main", "With cue"), line([[0, p], [10, p]], "alt", "Copy only")],
+          [dot(rounds, path[rounds])]));
+    }
+  },
 };
