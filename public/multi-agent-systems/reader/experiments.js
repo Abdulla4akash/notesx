@@ -263,4 +263,17 @@ export const labs = {
           unit, [...paths, line([[0, 0.5], [rounds, 0.5]], "guide", "Vote threshold")]));
     }
   },
+  18: {
+    title: "A paired comparison", model: "Ten question families",
+    controls: [slider("Budget", 1, 10, 1, "k tokens"), slider("Family spread", 0, 10, 1, "points")],
+    presets: [["Small budget", 3, 10], ["Larger", 9, 10], ["Crossing", 5, 5]],
+    view(budget, spread) {
+      const r = m.comparison(budget, spread);
+      return chart({ Vote: r.vote + "%", Team: r.team + "%", "Team − vote": fmt(r.delta, 1) + " pp" },
+        "Paired 95% bootstrap interval: " + fmt(r.low, 1) + " to " + fmt(r.high, 1) + " percentage points.",
+        panel("Budget (thousand tokens)", "Correct answers (%)", [1, 3, 5, 7, 10], [50, 60, 70, 80, 90, 100],
+          [line([[1, 62], [10, 80]], "alt", "Vote"), line([[1, 54], [10, 90]], "main", "Team")],
+          [dot(budget, r.vote, "alt", "open"), dot(budget, r.team)]));
+    }
+  },
 };

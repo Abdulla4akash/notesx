@@ -142,3 +142,18 @@ export function opinions(radius, mirror, rounds) {
   const clusters = new Set(values.map(x => x.toFixed(9))).size;
   return { history, clusters, yes: values.filter(x => x > 0.5 + 1e-12).length };
 }
+
+export function comparison(budget, spread) {
+  const vote = 60 + 2 * budget, team = 50 + 4 * budget;
+  const delta = team - vote;
+  // Five clusters per stratum. K high-effect clusters in a resample is Bin(10, 1/2).
+  function quantile(prob) {
+    let ways = 1, cumulative = 0;
+    for (let k = 0; k <= 10; k++) {
+      cumulative += ways;
+      if (cumulative >= prob * 1024) return delta + (k - 5) * spread / 5;
+      ways *= (10 - k) / (k + 1);
+    }
+  }
+  return { vote, team, delta, low: quantile(0.025), high: quantile(0.975) };
+}
