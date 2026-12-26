@@ -98,3 +98,8 @@ export function timeline(old, correction, stale) {
   if (stale) recent[3] = old;
   return { exact, recent, excess: (recent[3] - exact[3]) ** 2 };
 }
+
+export function delivery(n, share, attempts, chain) {
+  const link = 1 - (1 - share) ** attempts;
+  return link ** (chain ? n - 1 : 1);
+}

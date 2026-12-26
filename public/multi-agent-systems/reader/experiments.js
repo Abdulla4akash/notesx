@@ -192,4 +192,18 @@ export const labs = {
           [dot(3, r.exact[3]), dot(3, r.recent[3], "alt", "open")]));
     }
   },
+  13: {
+    title: "Pass the correction", model: "Independent handoffs",
+    controls: [slider("Agents", 2, 9, 1), slider("Share chance", 0, 1, 0.05),
+      slider("Tries per link", 1, 5, 1), choice("Channel", "Open", "Chain")],
+    presets: [["Relay", 4, 0.8, 1, 1], ["Direct", 4, 0.8, 1, 0], ["Repeat", 4, 0.8, 2, 1]],
+    view(n, p, k, chain) {
+      const prob = (x, type) => m.delivery(x, p, k, type);
+      return chart({ Arrival: pct(prob(n, chain)), Handoffs: chain ? n - 1 : 1, "Tries per link": k },
+        "Each link gets its own allowance. Other messages can use the open channel too.",
+        panel("Agents including decider", "Pivotal fact delivered", [2, 3, 4, 5, 6, 7, 8, 9], unit,
+          [line(grid(8, i => [i + 2, prob(i + 2, 1)]), "main", "Chain"),
+           line([[2, prob(2, 0)], [9, prob(9, 0)]], "alt", "Open")], [dot(n, prob(n, chain), "ink")]));
+    }
+  },
 };
