@@ -150,4 +150,18 @@ export const labs = {
            line([[0, base], [1, base]], "alt", "Base")], [dot(c, r.root)]));
     }
   },
+  10: {
+    title: "Three reports", model: "Independent sources",
+    controls: ["A", "B", "C"].map(a => slider("Accuracy " + a, 0.5, 0.95, 0.05))
+      .concat(["A", "B", "C"].map(a => check(a + " reports yes"))),
+    presets: [["Dissent", 0.6, 0.6, 0.9, 1, 1, 0], ["Equal", 0.7, 0.7, 0.7, 1, 1, 0], ["Agreement", 0.8, 0.7, 0.9, 1, 1, 1]],
+    view(a, b, c, ...votes) {
+      const yes = votes.reduce((s, n) => s + n), prob = x => m.posterior(0.5, [a, b, x], votes);
+      return chart({ "Yes votes": yes + " of 3", "Posterior yes": pct(prob(c)), Majority: yes >= 2 ? "Yes" : "No" },
+        "With equal losses, choose yes above the dashed line and no below it.",
+        panel("Accuracy of C", "Probability of yes", [0.5, 0.6, 0.7, 0.8, 0.95], unit,
+          [line(sample(0.5, 0.95, prob, 45), "main", "Posterior"),
+           line([[0.5, 0.5], [0.95, 0.5]], "alt", "Tie")], [dot(c, prob(c))]));
+    }
+  },
 };

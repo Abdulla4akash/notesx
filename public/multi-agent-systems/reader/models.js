@@ -78,3 +78,9 @@ export function strength(base, first, second, attack) {
   return { root, quadratic, contributions: [root - score(0, second, attack),
     root - score(first, 0, attack), root - score(first, second, 0)] };
 }
+
+export function posterior(prior, accuracies, positive) {
+  const logit = p => Math.log(p / (1 - p));
+  const odds = accuracies.reduce((sum, r, i) => sum + (positive[i] ? 1 : -1) * logit(r), logit(prior));
+  return 1 / (1 + Math.exp(-odds));
+}
