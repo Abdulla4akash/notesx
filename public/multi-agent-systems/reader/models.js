@@ -111,3 +111,10 @@ export function information(prior, accuracy, cost) {
   const sample = Math.max(0, positive + negative - current);
   return { perfect: 1 - current, sample, net: sample - cost };
 }
+
+export function timely(q, arrival, deadline) {
+  const rate = 1 / (1 + q), accuracy = 0.7 + 0.1 * q;
+  if (arrival >= rate) throw new RangeError("No stationary queue");
+  const onTime = -Math.expm1(-(rate - arrival) * deadline);
+  return { utilisation: arrival / rate, accuracy, onTime, correct: 100 * accuracy * onTime };
+}

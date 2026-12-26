@@ -220,4 +220,18 @@ export const labs = {
            line([[0, cost], [1, cost]], "alt", "Price")], [dot(p, v.sample)]));
     }
   },
+  15: {
+    title: "Price a second opinion", model: "Stationary M/M/1 approximation",
+    controls: [slider("Fraction reviewed", 0, 1, 0.05), slider("Arrivals per second", 0.05, 0.45, 0.05),
+      slider("Deadline", 1, 20, 1, "s")],
+    presets: [["Busy", 0.5, 0.4, 3], ["Slack", 0.5, 0.1, 15], ["Near capacity", 1, 0.45, 3]],
+    view(q, arrival, deadline) {
+      const run = x => m.timely(x, arrival, deadline), r = run(q);
+      return chart({ Utilisation: pct(r.utilisation), "On time": pct(r.onTime), "Correct in time": fmt(r.correct, 1) },
+        "Per 100 arrivals, " + fmt(run(0).correct, 1) + " would be correct in time without review.",
+        panel("Fraction reviewed", "Answers per 100 arrivals", unit, [0, 20, 40, 60, 80, 100],
+          [line(sample(0, 1, x => run(x).correct), "main", "Correct in time"),
+           line([[0, 70], [1, 80]], "alt", "All correct")], [dot(q, r.correct)]));
+    }
+  },
 };
