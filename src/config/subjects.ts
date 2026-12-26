@@ -15,6 +15,7 @@ export type Subject = (typeof subjects)[number];
 export const selfLearning = [
   { slug: "reinforcement-learning", code: "Self Learning", name: "Reinforcement Learning" },
   { slug: "computational-neuroscience", code: "Self Learning", name: "Computational Neuroscience" },
+  { slug: "multi-agent-systems", code: "Self Learning", name: "Multi-Agent Systems" },
 ] as const;
 
 export type SelfLearning = (typeof selfLearning)[number];

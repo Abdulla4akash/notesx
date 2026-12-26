@@ -1,0 +1,256 @@
+/* Scoped additions for NotesX's native chapter reader. No global theme edits. */
+.note-page:has(.cn-course) {
+  width: min(46rem, 100% - 2.25rem);
+  --cn-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cn-ink: var(--foreground);
+  --cn-a: light-dark(#1b6d70, #8ad5ce);
+  --cn-b: light-dark(#a04421, #ffb381);
+  --cn-dim: color-mix(in srgb, var(--foreground) 75%, var(--background));
+  --cn-rule: color-mix(in srgb, var(--foreground) 20%, var(--background));
+  scroll-margin-top: 4rem;
+}
+:root[data-theme="light"] .note-page:has(.cn-course),
+:root[data-theme="claude"] .note-page:has(.cn-course),
+:root[data-theme="gmk-olivia"] .note-page:has(.cn-course) { color-scheme: light; }
+:root[data-theme]:not([data-theme="light"],[data-theme="claude"],[data-theme="gmk-olivia"]) .note-page:has(.cn-course) { color-scheme: dark; }
+.cn-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.cn-progress {
+  appearance: none; position: fixed; z-index: 25; inset: 0 0 auto; width: 100%; height: 3px;
+  border: 0; background: transparent; color: var(--cn-a); pointer-events: none;
+}
+.cn-progress::-webkit-progress-bar { background: transparent; }
+.cn-progress::-webkit-progress-value { background-color: var(--cn-a); }
+.cn-progress::-moz-progress-bar { background-color: var(--cn-a); }
+
+.note-page:has(.cn-course) {
+  & .note-content { min-width: 0; font-size: clamp(1.08rem, 1rem + .25vw, 1.2rem); line-height: 1.63; }
+  & .note-header { margin-bottom: 1.35rem; }
+  & .note-kind, & .breadcrumb { font: 0.82rem/1.45 var(--cn-sans); color: var(--cn-dim); }
+  & .breadcrumb { flex-wrap: wrap; margin: 0 0 1.5rem; }
+  & .note-kind { font-variant-numeric: tabular-nums; margin-bottom: .8rem; }
+  & .note-layout { min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
+  & .note-header h1 { letter-spacing: -.034em; font-size: clamp(2.4rem, 6.7vw, 3.65rem); line-height: 1.07; }
+  & .cn-subtitle {
+    font-size: clamp(1.29rem, 3.5vw, 1.88rem);
+    display: block; margin-top: .35rem; font-weight: 400; letter-spacing: -.018em; line-height: 1.2;
+    text-wrap: balance;
+  }
+  & .language-toggle:not(:has(a:nth-of-type(2))),
+  & .chapter-nav-top, & .chapter-nav-bottom:not(:has(a)) { display: none; }
+  & .note-content > p:first-of-type { font-size: 1.13em; line-height: 1.49; }
+  & .note-content :is(h2, h3) { scroll-margin-top: 5.35rem; letter-spacing: -.018em; margin: 2.15rem 0 .78rem; }
+  & .note-content h2 { font-size: clamp(1.53rem, 4vw, 1.85rem); }
+  & .note-content p { text-wrap: pretty; }
+  & .note-content a { color: var(--cn-a); }
+  & .note-content sup { font: 600 .65em/0 var(--cn-sans); padding-left: .2em; }
+  & .note-content sup a { text-decoration: none; padding: .12rem; }
+  & .note-content :is(sup a, a.cn-anchor):hover { text-decoration: underline; }
+  & .note-content a.cn-anchor {
+    padding: .4rem; font: 500 .66em var(--cn-sans); text-decoration: none;
+    color: var(--cn-dim); opacity: 0;
+  }
+  & .note-content h2:is(:hover,:focus-within) .cn-anchor { opacity: 1; }
+  & .note-content ol { padding-left: 1.4rem; }
+  & .note-content li { padding-left: .16rem; }
+  & .note-content li + li { margin-top: .65rem; }
+  & .note-content li::marker { color: var(--cn-a); font-variant-numeric: tabular-nums; }
+  & .note-content ol:has(a[id^="ref-"]) { font-size: .88em; line-height: 1.5; overflow-wrap: anywhere; }
+  & a[id^="ref-"] { scroll-margin-top: 6.5rem; }
+  & li:has(a:target) { background: var(--accent-soft); }
+  & .katex { font-size: 1.06em; }
+  & .katex-display { font-size: 1.1em; margin: .95rem 0; }
+  & .note-content details { border-radius: 5px; }
+  & .note-content details:not(.cn-course) > summary {
+    font: 600 .93rem/1.48 var(--cn-sans); padding-block: .96rem;
+  }
+  & .note-content details:not(.cn-course) > summary::before { top: 1.38rem; }
+  & .note-content summary:focus-visible { outline-offset: -3px; }
+  & .note-content table {
+    display: table; table-layout: fixed; width: 100%; font: .95rem/1.5 var(--cn-sans);
+    border-block: 1.5px solid var(--cn-dim); overflow-wrap: anywhere;
+  }
+  & .note-content :is(th, td) { border: 0; padding: .73rem .68rem; border-bottom: 1px solid var(--border); }
+  & .note-content tr:last-child td { border-bottom: 0; }
+  & .note-content :is(th:first-child, td:first-child) { width: 21%; font-weight: 600; padding-left: .25rem; }
+  & .note-content th, & .note-content tbody tr:nth-child(even) { background: transparent; }
+  & .note-content th { color: var(--cn-a); }
+  & .note-toc { min-width: 0; font-family: var(--cn-sans); }
+  & .note-toc-link { color: var(--cn-dim); font-size: .845rem; }
+  & .note-toc-link.is-active:not([aria-current]):not(:hover) {
+    background: transparent; font-weight: 400; border-color: transparent;
+  }
+  & .note-toc-link[aria-current] {
+    color: var(--cn-a); font-weight: 650; background: var(--accent-soft); border-left-color: var(--cn-a);
+  }
+}
+.cn-course {
+  color: var(--cn-ink); font: .9rem/1.5 var(--cn-sans);
+  & summary { cursor: pointer; font-weight: 600; }
+  & summary span { white-space: nowrap; color: var(--cn-dim); font-size: .79rem; margin-left: .54rem; font-variant-numeric: tabular-nums; }
+  & nav ol { list-style: none; margin: 0; padding: 0 !important; }
+  & nav li, & nav li a { display: grid; grid-template-columns: 1.65rem 1fr auto; column-gap: .17rem; align-items: baseline; }
+  & nav li { font-size: .87rem; padding: .48rem 0 !important; margin: 0 !important; color: var(--cn-dim); }
+  & nav li a { grid-column: 1/-1; color: var(--cn-a); text-underline-offset: .18em; }
+  & nav li a[aria-current] { font-weight: 650; }
+  & nav li span { font-variant-numeric: tabular-nums; font-size: .78rem; }
+  & a[data-complete]::after { content: "✓"; }
+  & nav small { font-size: .73rem; }
+}
+.note-content .cn-course { margin: 0 0 1.35rem; }
+.note-content .cn-course summary { padding-block: .72rem; }
+.note-content .cn-course::marker, .cn-course li::marker { content: ""; }
+.note-content .cn-course[open] > nav { padding: .6rem 1.1rem .9rem; }
+@media (min-width: 80rem) {
+  .note-page:has(.cn-course) .note-toc {
+    top: 5.2rem; left: max(.65rem, calc(50% - 40.2rem)); width: min(15.4rem, 50% - 25rem);
+    border: none; box-shadow: none; background: transparent; padding: .4rem .45rem;
+    max-height: calc(100dvh - 6.5rem); scrollbar-width: thin;
+    & .note-toc-title { margin-left: .65rem; }
+    & .cn-course {
+      padding: .1rem .48rem .97rem; margin-bottom: 1.17rem; border-bottom: 1px solid var(--border);
+      & summary { color: var(--cn-a); line-height: 1.45; }
+      & summary span { display: block; margin: .25rem 0 0 1rem; }
+      & nav ol { margin-top: .75rem; }
+      & nav li { font-size: .8rem; }
+      & nav small { font-size: .66rem; }
+    }
+  }
+}
+@media (max-width: 79.999rem) {
+  .note-page:has(.cn-course) .note-layout.has-toc { display: grid; gap: .85rem; }
+  .note-page:has(.cn-course) .note-toc {
+    position: sticky; top: 3.35rem; z-index: 6; left: auto; width: 100%;
+    padding: .5rem 0; border: none; box-shadow: none; border-radius: 0;
+    background: var(--background); border-block: 1px solid var(--border);
+    & .note-toc-title { display: none; }
+    & .note-toc-list { display: flex; gap: .12rem; overflow-x: auto; padding: 3px; scrollbar-width: none; }
+    & .note-toc-link { white-space: nowrap; border: 0; background: transparent; border-radius: 3px; padding: .37rem .58rem; }
+    & .note-toc-link[aria-current] { background: var(--accent-soft); }
+  }
+  .note-page:has(.cn-course) .note-content :is(h2,h3), .note-page:has(.cn-course) a[id^="ref-"] { scroll-margin-top: 8.2rem; }
+}
+.cn-figure {
+  position: relative;
+  margin: 2rem 0 1.55rem; padding: 1.3rem 0 0; border-block: 1px solid var(--border);
+  & picture, & img { display: block; width: 100%; }
+  & img { height: auto; object-fit: contain; }
+  & figcaption { color: var(--cn-dim); font: .87rem/1.52 var(--cn-sans); margin: 1rem 0; }
+}
+.cn-end, .cn-result, .cn-lab-title, .cn-presets, .cn-key { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.cn-end { justify-content: space-between; border-top: 1px solid var(--border); padding-top: 1.3rem; margin-top: 2rem; font: .96rem var(--cn-sans); }
+.cn-presets button, .cn-labels, .cn-end button {
+  font: 600 .83rem/1.3 var(--cn-sans); padding: .63rem .73rem; border: 1px solid var(--border-strong);
+  background: var(--surface); border-radius: 5px; color: var(--cn-ink); cursor: pointer;
+  &:hover { background: var(--accent-soft); border-color: var(--cn-a); }
+  &[aria-pressed="true"] { color: var(--background); background: var(--cn-a); border-color: var(--cn-a); }
+}
+.cn-labels { float: right; margin: .82rem 0 .6rem .9rem; font-size: .8rem; }
+.cn-experiment {
+  font: .95rem/1.45 var(--cn-sans);
+  border: 1px solid var(--border); border-radius: 7px; margin: 1.6rem 0;
+  background-color: var(--surface); padding: clamp(.8rem, 3vw, 1.32rem);
+  font-variant-numeric: tabular-nums;
+}
+.cn-lab-title { justify-content: space-between; row-gap: .05rem; }
+.cn-lab-title strong { font-size: 1.12rem; letter-spacing: -.015em; }
+.cn-lab-title span { color: var(--cn-dim); font-size: .84rem; }
+.cn-presets { margin-block: .9rem 1rem; gap: .45rem; }
+.cn-controls {
+  display: grid; grid-template-columns: auto minmax(4rem, 1fr) 3.5rem;
+  align-items: center; gap: .18rem 1rem;
+  & input { width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--cn-b); }
+  & input:first-of-type { accent-color: var(--cn-a); }
+  & output { text-align: right; font-weight: 600; }
+}
+.cn-plot { display: block; margin: .8rem 0; width: 100%; height: auto; overflow: visible; }
+.cn-axis { fill: var(--cn-dim); font: 12px var(--cn-sans); }
+.cn-grid { stroke: var(--cn-rule); stroke-width: 1; }
+.cn-e { fill: var(--cn-a); }
+.cn-i { fill: var(--cn-b); }
+.cn-threshold { stroke: var(--cn-b); stroke-width: 1.6; stroke-dasharray: 2 4; }
+.cn-alone { fill: none; stroke: var(--cn-dim); stroke-width: 2; stroke-dasharray: 7 5; }
+.cn-trace { fill: none; stroke: var(--cn-a); stroke-width: 3; stroke-linejoin: round; }
+.cn-cross { stroke: var(--surface); stroke-width: 1.4; fill: var(--cn-b); }
+.cn-key { gap: .45rem 1.1rem; justify-content: center; margin: .95rem 0; font-size: .8rem; color: var(--cn-dim); }
+.cn-key span { display: flex; gap: .35rem; align-items: center; }
+.cn-key span::before { content: ""; width: 1.2rem; border-top: 3px solid var(--cn-a); }
+.cn-key span:nth-child(2)::before { border-top: 2px dashed var(--cn-dim); }
+.cn-key span:nth-child(3)::before { border-top: 2px dotted var(--cn-b); }
+.cn-result {
+  border-top: 1px solid var(--border); padding-top: .95rem; justify-content: space-between; gap: .35rem;
+  & strong { color: var(--cn-a); }
+  & span { font-weight: 600; }
+  & p { flex-basis: 100%; margin: 0; color: var(--cn-dim); font-size: .92em; }
+}
+@media (max-width: 580px) {
+  .note-page:has(.cn-course) {
+    padding-top: 1.2rem;
+    & .note-header h1 { font-size: clamp(1.9rem, 10.7vw, 2.4rem); }
+    & .note-content .cn-course summary span { display: block; margin: .2rem 0 0; }
+    & .katex-display { padding-inline: 0; }
+    & .breadcrumb { gap: .28rem; font-size: .77rem; }
+    & .note-content table { font-size: clamp(.78rem, 3.5vw, .94rem); }
+    & .note-content :is(th,td) { padding: .55rem .3rem; }
+    & .note-content :is(th:first-child,td:first-child) { width: 26%; }
+    & .katex-display { font-size: clamp(.83rem, 4vw, 1.04rem); }
+    & .note-content a.cn-anchor { opacity: 1; }
+  }
+  .cn-controls {
+    grid-template-columns: minmax(0,1fr) auto; gap: 0; font-size: .91rem;
+    & input { grid-column: 1 / -1; height: 2rem; margin-bottom: .35rem; }
+    & output { grid-column: 2; }
+    & output:first-of-type { grid-row: 1; }
+    & output:nth-of-type(2) { grid-row: 3; }
+    & output:nth-of-type(3) { grid-row: 5; }
+  }
+  .cn-key { justify-content: flex-start; font-size: .78rem; }
+  .cn-presets button { font-size: .79rem; padding: .65rem; }
+}
+@media print {
+  .cn-course, .cn-progress, .cn-labels, .cn-end, .cn-presets, .cn-anchor { display: none !important; }
+  .cn-experiment { break-inside: avoid; }
+}
+
+/* Lessons 01–18. Static pictures remain readable without the interactive module. */
+.cn-figure.cn-live { padding: 0; border: 0; }
+.cn-experiment.cn-interactive { margin: 0; }
+.cn-interactive {
+  & .cn-lab-title { row-gap: .23rem; }
+  & .cn-presets { margin-block: .9rem; }
+  & .cn-presets button, & .cn-bitset button { min-height: 2.55rem; }
+  & :is(button, input) { scroll-margin: 9.5rem 0 2rem; }
+  & :is(button, input):focus-visible { outline: 2px solid var(--cn-a); outline-offset: 3px; }
+  & .cn-variables { display: grid; gap: .3rem; }
+  & .cn-parameter {
+    display: grid; align-items: center; column-gap: .7rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  & input { accent-color: var(--cn-a); cursor: pointer; }
+  & input[type="range"] { margin: 0; width: 100%; height: 2.1rem; grid-row: 2; grid-column: 1/-1; }
+  & output { text-align: end; font-weight: 600; }
+  & .cn-bitset { display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; margin: .4rem 0; }
+  & .cn-bitset button {
+    font: 600 .9rem/1 var(--cn-sans); color: var(--cn-ink); background: var(--background);
+    cursor: pointer; border: 1px solid var(--border-strong); border-radius: 4px;
+    &[aria-pressed="true"] { color: var(--background); background: var(--cn-b); border-color: var(--cn-b); }
+  }
+  & .cn-reverse { display: flex; gap: .6rem; align-items: center; min-height: 2.6rem; cursor: pointer; }
+  & .cn-reverse input { width: 1.15rem; height: 1.15rem; margin: 0; }
+  & .cn-chart { display: block; width: 100%; height: auto; max-width: none; margin: .85rem 0 .7rem; overflow: visible; }
+  & .cn-measurements { border-top: 1px solid var(--border); padding-top: .85rem; }
+  & .cn-measurements dl { margin: 0; display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; }
+  & .cn-measurements dt { color: var(--cn-dim); font-size: .8rem; }
+  & .cn-measurements dd { font-size: 1.08rem; font-weight: 650; margin: .12rem 0 0; color: var(--cn-a); }
+  & .cn-measurements p { margin: .62rem 0 0; font-size: .89rem; line-height: 1.45; }
+}
+@media (min-width: 610px) {
+  .cn-interactive .cn-parameter {
+    grid-template-columns: 14rem minmax(3rem,1fr) 6.2rem;
+    & input[type="range"] { grid-row: auto; grid-column: auto; }
+  }
+}
+@media (max-width: 480px) {
+  .cn-interactive { font-size: .9rem; }
+  .cn-interactive .cn-bitset { grid-template-columns: repeat(4, 1fr); }
+  .cn-interactive .cn-measurements dd { font-size: .99rem; }
+}
