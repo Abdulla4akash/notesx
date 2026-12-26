@@ -34,3 +34,8 @@ export function debate(p, pull, rounds) {
   }
   return shares;
 }
+
+export function revision(p, repair, damage) {
+  const gained = (1 - p) * repair, lost = p * damage;
+  return { gained, lost, final: p + gained - lost };
+}

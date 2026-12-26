@@ -84,4 +84,17 @@ export const labs = {
           [dot(rounds, path[rounds])]));
     }
   },
+  5: {
+    title: "When criticism hurts", model: "One revision",
+    controls: [slider("Initial accuracy", 0, 1, 0.05), slider("Repair rate", 0, 1, 0.05), slider("Damage rate", 0, 1, 0.05)],
+    presets: [["Review", 0.8, 0.4, 0.15], ["Break-even", 0.8, 0.4, 0.1], ["Weak start", 0.4, 0.4, 0.15]],
+    view(p, repair, damage) {
+      const r = m.revision(p, repair, damage);
+      return chart({ Gained: pct(r.gained), Lost: pct(r.lost), Final: pct(r.final) },
+        "Net change " + fmt(100 * (r.final - p), 1) + " percentage points. Points below the diagonal lose accuracy.",
+        panel("Initial accuracy", "Final accuracy", unit, unit, [
+          line([[0, repair], [1, 1 - damage]], "main", "Revised"),
+          line([[0, 0], [1, 1]], "alt", "Break-even")], [dot(p, r.final)]));
+    }
+  },
 };
