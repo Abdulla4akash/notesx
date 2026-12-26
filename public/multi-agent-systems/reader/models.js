@@ -15,3 +15,12 @@ export function majority(n, p, rho = 0) {
   }
   return rho * p + (1 - rho) * win;
 }
+
+export function stopping(p, k) {
+  const error = 1 / (1 + (p / (1 - p)) ** k);
+  const mean = p === 0.5 ? k * k : k * (1 - 2 * error) / (2 * p - 1);
+  const low = Math.max(1, 2 * Math.floor((mean - 1) / 2) + 1);
+  const mix = (mean - low) / 2;
+  const fixed = 1 - ((1 - mix) * majority(low, p) + mix * majority(low + 2, p));
+  return { error, mean, fixed, low, mix };
+}

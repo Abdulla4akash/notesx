@@ -57,4 +57,18 @@ export const labs = {
            line([[1, limit], [51, limit]], "alt", "Limit")], [dot(n, win)]));
     }
   },
+  3: {
+    title: "Stop at a lead", model: "Binary independent votes",
+    controls: [slider("Accuracy", 0.5, 0.9, 0.05), slider("Lead", 1, 7, 1)],
+    presets: [["Lead of two", 0.75, 2], ["Chance", 0.5, 5], ["Patient", 0.65, 6]],
+    view(p, k) {
+      const a = m.stopping(p, k), rows = grid(7, i => m.stopping(p, i + 1));
+      return chart({ "Mean calls": fmt(a.mean), Error: pct(a.error), "Fixed error": pct(a.fixed) },
+        "For equal expected cost, choose " + (a.low + 2) + " votes with probability " + pct(a.mix) +
+        " and " + a.low + " otherwise, before reading any votes.",
+        panel("Mean calls", "Error probability", scale(rows.map(r => r.mean)), [0, 0.1, 0.2, 0.3, 0.4, 0.5],
+          [line(rows.map(r => [r.mean, r.error]), "main", "Sequential"),
+           line(rows.map(r => [r.mean, r.fixed]), "alt", "Fixed mix")], [dot(a.mean, a.error), dot(a.mean, a.fixed, "alt")]));
+    }
+  },
 };
