@@ -44,4 +44,17 @@ export const labs = {
           series, [dot(n, tokens / 1000, "ink")]));
     }
   },
+  2: {
+    title: "Repeated errors", model: "Shared draw mixture",
+    controls: [slider("Votes", 1, 51, 2), slider("Accuracy", 0.5, 0.95, 0.05), slider("Correlation", 0, 1, 0.05)],
+    presets: [["Mixed", 3, 0.7, 0.5], ["Independent", 31, 0.7, 0], ["Copies", 31, 0.7, 1]],
+    view(n, p, rho) {
+      const win = m.majority(n, p, rho), limit = p === 0.5 ? p : 1 - rho * (1 - p);
+      return chart({ Majority: pct(win), Limit: pct(limit), "Effective votes": fmt(n / (1 + (n - 1) * rho)) },
+        "The horizontal line gives the large-team limit for this mixture.",
+        panel("Odd team size", "Accuracy", [1, 11, 21, 31, 41, 51], [0.5, 0.6, 0.7, 0.8, 0.9, 1],
+          [line(sample(1, 51, x => m.majority(Math.round(x), p, rho), 25), "main", "Vote"),
+           line([[1, limit], [51, limit]], "alt", "Limit")], [dot(n, win)]));
+    }
+  },
 };
