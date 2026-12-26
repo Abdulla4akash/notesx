@@ -164,4 +164,18 @@ export const labs = {
            line([[0.5, 0.5], [0.95, 0.5]], "alt", "Tie")], [dot(c, prob(c))]));
     }
   },
+  11: {
+    title: "Two positive reports", model: "Hidden observations",
+    controls: [slider("Sensor accuracy", 0.5, 0.95, 0.05), slider("Relay fidelity", 0.5, 1, 0.05),
+      choice("Origins", "Separate", "Shared")],
+    presets: [["Shared", 0.8, 0.9, 1], ["Copies", 0.8, 1, 1], ["Independent", 0.8, 0.9, 0]],
+    view(r, f, shared) {
+      const v = m.relays(r, f, shared);
+      return chart({ Exact: pct(v.exact), Independent: pct(v.naive), "Keep one": pct(v.once) },
+        shared ? "Both relays read one sensor." : "Each relay has its own independent sensor.",
+        panel("Relay fidelity", "Posterior probability", [0.5, 0.6, 0.7, 0.8, 0.9, 1], [0.5, 0.6, 0.7, 0.8, 0.9, 1],
+          ["exact", "naive", "once"].map((key, i) => line(sample(0.5, 1, x => m.relays(r, x, shared)[key]),
+            ["main", "alt", "guide"][i], ["Exact", "Independent", "Keep one"][i])), [dot(f, v.exact)]));
+    }
+  },
 };

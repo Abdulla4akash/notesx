@@ -84,3 +84,10 @@ export function posterior(prior, accuracies, positive) {
   const odds = accuracies.reduce((sum, r, i) => sum + (positive[i] ? 1 : -1) * logit(r), logit(prior));
   return 1 / (1 + Math.exp(-odds));
 }
+
+export function relays(r, f, shared) {
+  const single = r * f + (1 - r) * (1 - f);
+  const naive = single ** 2 / (single ** 2 + (1 - single) ** 2);
+  const joint = (r * f ** 2 + (1 - r) * (1 - f) ** 2) / (f ** 2 + (1 - f) ** 2);
+  return { exact: shared ? joint : naive, naive, once: single };
+}
