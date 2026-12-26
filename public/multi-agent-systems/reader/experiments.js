@@ -178,4 +178,18 @@ export const labs = {
             ["main", "alt", "guide"][i], ["Exact", "Independent", "Keep one"][i])), [dot(f, v.exact)]));
     }
   },
+  12: {
+    title: "Which record survives?", model: "Replacement and relay",
+    controls: [slider("First accuracy", 0.5, 0.95, 0.05), slider("Correction", 0.5, 1, 0.05), check("Deliver stale copy")],
+    presets: [["Replay", 0.8, 0.9, 1], ["No copy", 0.8, 0.9, 0], ["Withdrawal", 0.8, 0.5, 1]],
+    view(old, correction, stale) {
+      const r = m.timeline(old, correction, stale);
+      const steps = values => values.flatMap((v, i) => i ? [[i, values[i - 1]], [i, v]] : [[0, v]]);
+      return chart({ Revised: pct(r.exact[3]), Latest: pct(r.recent[3]), "Excess Brier": fmt(r.excess, 3) },
+        "0 prior, 1 original, 2 correction, 3 " + (stale ? "stale relay." : "no further report."),
+        panel("Event", "Probability of closure", [0, 1, 2, 3], unit,
+          [line(steps(r.exact), "main", "Active record"), line(steps(r.recent), "alt", "Latest")],
+          [dot(3, r.exact[3]), dot(3, r.recent[3], "alt", "open")]));
+    }
+  },
 };

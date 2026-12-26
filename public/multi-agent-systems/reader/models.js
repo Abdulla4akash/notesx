@@ -91,3 +91,10 @@ export function relays(r, f, shared) {
   const joint = (r * f ** 2 + (1 - r) * (1 - f) ** 2) / (f ** 2 + (1 - f) ** 2);
   return { exact: shared ? joint : naive, naive, once: single };
 }
+
+export function timeline(old, correction, stale) {
+  const exact = [0.5, old, 1 - correction, 1 - correction];
+  const recent = [...exact];
+  if (stale) recent[3] = old;
+  return { exact, recent, excess: (recent[3] - exact[3]) ** 2 };
+}
