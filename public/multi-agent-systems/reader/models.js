@@ -66,3 +66,15 @@ export function grounded(...flags) {
     accepted = next;
   }
 }
+
+export function strength(base, first, second, attack) {
+  const score = (a, b, c) => {
+    const net = 1 - (1 - a) * (1 - b) - c;
+    return base + net * (net >= 0 ? 1 - base : base);
+  };
+  const root = score(first, second, attack);
+  const net = first + second - attack;
+  const quadratic = base + (net >= 0 ? 1 - base : -base) * net ** 2 / (1 + net ** 2);
+  return { root, quadratic, contributions: [root - score(0, second, attack),
+    root - score(first, 0, attack), root - score(first, second, 0)] };
+}

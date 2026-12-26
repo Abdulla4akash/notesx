@@ -137,4 +137,17 @@ export const labs = {
         { type: "attacks", edges: r.edges, states: r.states });
     }
   },
+  9: {
+    title: "Weigh three arguments", model: "DF-QuAD",
+    controls: ["Root base", "Support A", "Support B", "Attack C"].map(name => slider(name, 0, 1, 0.1)),
+    presets: [["Forecast", 0.5, 0.6, 0.5, 0.4], ["Balance", 0.5, 0.6, 0.5, 0.8], ["Saturated", 0.5, 1, 1, 0]],
+    view(base, a, b, c) {
+      const r = m.strength(base, a, b, c);
+      return chart({ "Root strength": fmt(r.root, 3), "Quadratic energy": fmt(r.quadratic, 3) },
+        "Full score minus score without each child: " + r.contributions.map((v, i) => "ABC"[i] + " " + fmt(v, 3)).join(", ") + ".",
+        panel("Attack C", "Root strength", unit, unit,
+          [line(sample(0, 1, x => m.strength(base, a, b, x).root, 100), "main", "DF-QuAD"),
+           line([[0, base], [1, base]], "alt", "Base")], [dot(c, r.root)]));
+    }
+  },
 };
