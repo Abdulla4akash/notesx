@@ -118,3 +118,13 @@ export function timely(q, arrival, deadline) {
   const onTime = -Math.expm1(-(rate - arrival) * deadline);
   return { utilisation: arrival / rate, accuracy, onTime, correct: 100 * accuracy * onTime };
 }
+
+export function coordinate(a, b, penalty, steps = 60) {
+  const history = [[a, b]];
+  const update = (p, partner) => p + 0.15 * p * (1 - p) * ((4 + penalty) * partner - penalty - 2);
+  for (let i = 0; i < steps; i++) {
+    [a, b] = [update(a, b), update(b, a)];
+    history.push([a, b]);
+  }
+  return history;
+}

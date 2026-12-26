@@ -234,4 +234,20 @@ export const labs = {
            line([[0, 70], [1, 80]], "alt", "All correct")], [dot(q, r.correct)]));
     }
   },
+  16: {
+    title: "Coordinate a lift", model: "Independent reinforcement",
+    controls: [slider("Initial A", 0.1, 0.9, 0.05), slider("Initial B", 0.1, 0.9, 0.05), slider("Penalty", 0, 4, 0.25)],
+    presets: [["Lift", 0.7, 0.6, 1], ["Wait", 0.7, 0.6, 3], ["Indifferent", 0.6, 0.6, 1]],
+    view(a, b, penalty) {
+      const history = m.coordinate(a, b, penalty), [x, y] = history.at(-1);
+      const threshold = (2 + penalty) / (4 + penalty);
+      return chart({ "A lifts": pct(x), "B lifts": pct(y), Threshold: pct(threshold) },
+        "After 60 updates: " + (Math.min(x, y) > 0.99 ? "near joint lift." :
+          Math.max(x, y) < 0.01 ? "near joint wait." : "neither pure equilibrium reached."),
+        panel("Update", "Probability of lifting", [0, 15, 30, 45, 60], unit,
+          [line(history.map(([p], i) => [i, p]), "main", "A"),
+           line(history.map(([, p], i) => [i, p]), "alt", "B"),
+           line([[0, threshold], [60, threshold]], "guide", "Indifference")]));
+    }
+  },
 };
