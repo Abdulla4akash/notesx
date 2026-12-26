@@ -45,3 +45,8 @@ export function proofVote(p, specificity, sensitivity) {
   const pass = (1 - p) * sensitivity + p * (1 - specificity);
   return { pass, yes: (1 - p) * sensitivity / pass, no: (1 - p) * (1 - sensitivity) / (1 - pass) };
 }
+
+export function judge(error, sensitivity, specificity) {
+  const caught = error * sensitivity, falseAlarm = (1 - error) * (1 - specificity);
+  return { precision: caught / (caught + falseAlarm), missed: error - caught, falseAlarm };
+}

@@ -111,4 +111,17 @@ export const labs = {
           [dot(s, r.yes), dot(s, r.no, "alt")]));
     }
   },
+  7: {
+    title: "Audit the reviewer", model: "Automatic rejection",
+    controls: [slider("Error rate", 0.01, 0.99, 0.01), slider("Sensitivity", 0.5, 1, 0.05), slider("Specificity", 0.5, 1, 0.05)],
+    presets: [["Audit", 0.1, 0.9, 0.95], ["Rare errors", 0.01, 0.9, 0.95], ["Exact", 0.1, 1, 1]],
+    view(e, t, s) {
+      const r = m.judge(e, t, s);
+      return chart({ Precision: pct(r.precision), "Missed / 1,000": fmt(1000 * r.missed, 1), "Overturned / 1,000": fmt(1000 * r.falseAlarm, 1) },
+        "Counts are expectations per thousand submissions. Every flag overturns the submission.",
+        panel("Fraction defective", "Precision of flags", [0.01, 0.25, 0.5, 0.75, 0.99], unit,
+          [line(sample(0.01, 0.99, x => m.judge(x, t, s).precision), "main", "Reviewer"),
+           line([[0.01, 0.01], [0.99, 0.99]], "alt", "Random flags")], [dot(e, r.precision)]));
+    }
+  },
 };
