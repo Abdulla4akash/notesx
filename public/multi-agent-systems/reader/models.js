@@ -39,3 +39,9 @@ export function revision(p, repair, damage) {
   const gained = (1 - p) * repair, lost = p * damage;
   return { gained, lost, final: p + gained - lost };
 }
+
+export function proofVote(p, specificity, sensitivity) {
+  // A two-to-one vote leaves minority mass 1-p under symmetric errors.
+  const pass = (1 - p) * sensitivity + p * (1 - specificity);
+  return { pass, yes: (1 - p) * sensitivity / pass, no: (1 - p) * (1 - sensitivity) / (1 - pass) };
+}

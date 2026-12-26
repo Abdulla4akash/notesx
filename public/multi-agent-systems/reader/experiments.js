@@ -97,4 +97,18 @@ export const labs = {
           line([[0, 0], [1, 1]], "alt", "Break-even")], [dot(p, r.final)]));
     }
   },
+  6: {
+    title: "Challenge the vote", model: "Two against one",
+    controls: [slider("Voter accuracy", 0.5, 0.95, 0.05), slider("Specificity", 0.5, 1, 0.05), slider("Sensitivity", 0.5, 1, 0.05)],
+    presets: [["Fallible", 0.75, 0.9, 0.8], ["Exact", 0.75, 1, 1], ["Coin", 0.75, 0.5, 0.5]],
+    view(p, s, t) {
+      const r = m.proofVote(p, s, t);
+      return chart({ "Before check": pct(1 - p), "After pass": pct(r.yes), "After fail": pct(r.no) },
+        "The minority submission passes on " + pct(r.pass) + " of cases with this split.",
+        panel("Specificity", "Minority probability", [0.5, 0.6, 0.7, 0.8, 0.9, 1], unit,
+          [line(sample(0.5, 1, x => m.proofVote(p, x, t).yes), "main", "Pass"),
+           line(sample(0.5, 1, x => m.proofVote(p, x, t).no), "alt", "Fail")],
+          [dot(s, r.yes), dot(s, r.no, "alt")]));
+    }
+  },
 };
