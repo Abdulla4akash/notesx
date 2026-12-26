@@ -115,7 +115,7 @@ Several messages can substitute for each other. Removing one leaves the others a
 5. <a id="ref-5"></a>Yoonsang Lee et al. [Agentic Aggregation for Parallel Scaling of Long-Horizon Agentic Tasks](https://arxiv.org/abs/2604.11753). arXiv:2604.11753 (2026).
 6. <a id="ref-6"></a>Mert Cemri et al. [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657). arXiv:2503.13657 (2025).
 7. <a id="ref-7"></a>Yue Huang et al. [Emergent Risks in Generative Multi-Agent Systems](https://arxiv.org/abs/2603.27771). arXiv:2603.27771 (2026).
-8. <a id="ref-8"></a>Yu Jiang et al. [RiskLab: A Controlled Toolkit for Probing Emergent Risks in LLM-Based Multi-Agent Systems](https://aclanthology.org/2026.acl-demo.17/). Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations).
+8. <a id="ref-8"></a>Yu Jiang et al. [RiskLab: A Controlled Toolkit for Probing Emergent Risks in LLM-Based Multi-Agent Systems](https://aclanthology.org/2026.acl-demo.17/). ACL System Demonstrations (2026).
 
 <div class="cn-end" data-pagefind-ignore><button type="button" hidden aria-pressed="false">Mark lesson complete</button><a href="#top">Back to top ↑</a></div>
 

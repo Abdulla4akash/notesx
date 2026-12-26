@@ -231,7 +231,7 @@ export const labs = {
         "Per 100 arrivals, " + fmt(run(0).correct, 1) + " would be correct in time without review.",
         panel("Fraction reviewed", "Answers per 100 arrivals", unit, [0, 20, 40, 60, 80, 100],
           [line(sample(0, 1, x => run(x).correct), "main", "Correct in time"),
-           line([[0, 70], [1, 80]], "alt", "All correct")], [dot(q, r.correct)]));
+           line([[0, 70], [1, 80]], "alt", "No deadline")], [dot(q, r.correct)]));
     }
   },
   16: {
@@ -272,7 +272,8 @@ export const labs = {
       return chart({ Vote: r.vote + "%", Team: r.team + "%", "Team − vote": fmt(r.delta, 1) + " pp" },
         "Paired 95% bootstrap interval: " + fmt(r.low, 1) + " to " + fmt(r.high, 1) + " percentage points.",
         panel("Budget (thousand tokens)", "Correct answers (%)", [1, 3, 5, 7, 10], [50, 60, 70, 80, 90, 100],
-          [line([[1, 62], [10, 80]], "alt", "Vote"), line([[1, 54], [10, 90]], "main", "Team")],
+          [line(grid(10, i => [i + 1, m.comparison(i + 1, spread).vote]), "alt", "Vote"),
+           line(grid(10, i => [i + 1, m.comparison(i + 1, spread).team]), "main", "Team")],
           [dot(budget, r.vote, "alt", "open"), dot(budget, r.team)]));
     }
   },

@@ -114,7 +114,7 @@ It may concern a variable unrelated to the choice. A slower report about the dec
 4. <a id="ref-4"></a>Sanjit Kaul, Roy Yates and Marco Gruteser. [Real-Time Status: How Often Should One Update?](https://www.winlab.rutgers.edu/~gruteser/papers/sanjitnew.pdf). IEEE INFOCOM (2012).
 5. <a id="ref-5"></a>Roy D. Yates et al. [Age of Information: An Introduction and Survey](https://arxiv.org/abs/2007.08564). arXiv:2007.08564 (2020).
 6. <a id="ref-6"></a>Hongliang Chi et al. [Shapley-Guided Utility Learning for Effective Graph Inference Data Valuation](https://arxiv.org/abs/2503.18195). arXiv:2503.18195 (2025).
-7. <a id="ref-7"></a>Miroslav Dudik, John Langford and Lihong Li. [Doubly Robust Policy Evaluation and Learning](https://arxiv.org/abs/1103.4601). arXiv:1103.4601 (2011).
+7. <a id="ref-7"></a>Miroslav Dudík, John Langford and Lihong Li. [Doubly Robust Policy Evaluation and Learning](https://arxiv.org/abs/1103.4601). arXiv:1103.4601 (2011).
 
 <div class="cn-end" data-pagefind-ignore><button type="button" hidden aria-pressed="false">Mark lesson complete</button><a href="#top">Back to top ↑</a></div>
 

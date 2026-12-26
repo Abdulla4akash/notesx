@@ -31,7 +31,7 @@ The worker is idle with probability $1-u$. At or above capacity the geometric se
 
 ## The deadline distribution
 
-A Poisson arrival sees the time-average state frequencies because its instantaneous arrival rate is the same in every state. Given $j$ jobs ahead it waits for $j$ completions before service and $j+1$ including its own. The expected number ahead is the geometric mean count $u/(1-u)$. Multiplying by mean service duration gives waiting time. Adding one service gives total response time $T$.<sup>[1](#ref-1)</sup>
+A Poisson arrival sees the time-average state frequencies because its instantaneous arrival rate is the same in every state. Given $j$ jobs ahead it waits for $j$ completions before service and $j+1$ including its own. The expected number ahead is the mean of the geometric count $u/(1-u)$. Multiplying by mean service duration gives waiting time. Adding one service gives total response time $T$.<sup>[1](#ref-1)</sup>
 
 $$
 \mathbb E[W]=\frac{u}{\mu-\lambda},\qquad \mathbb E[T]=\frac{1}{\mu-\lambda}.

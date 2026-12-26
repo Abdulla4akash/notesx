@@ -55,7 +55,7 @@ In the opening population the lowest resident hears only 0.12 and 0.20, reaching
 
 The illustrative experiment counts distinct scores at the selected round after rounding to nine decimal places. A cluster in an early frame can still move. Each person votes yes strictly above one half. The rule omits persuasion by reasons, changes in turnout and sampling from a larger population. At radius zero each distinct initial score survives. At 0.70 the whole range fits inside every neighbourhood and one update takes everyone to 0.42.
 
-The reflected population uses $x'_i=0.84-x_i$. The original scores sum to 2.10, giving mean 0.42. Every deviation from that mean changes sign, so every squared deviation survives and the population variance stays 0.07552. Distances also survive reflection, and averages commute with it. At radius 0.10 the final clusters are therefore 0.64 for three residents and 0.09 for two. The fixed voting threshold is not the centre of reflection. The majority reverses.
+The reflected population uses $x'_i=0.84-x_i$. The original scores sum to 2.10, giving mean 0.42. Every deviation from that mean changes sign, so every squared deviation survives and the population variance stays 0.07552. Distances also survive reflection, and averages commute with it. At radius 0.10 the final clusters are therefore 0.64 for three residents and 0.09 for two. The voting threshold stays at 0.5 while reflection is about 0.42. The majority reverses.
 
 ## Interventions and decisions
 

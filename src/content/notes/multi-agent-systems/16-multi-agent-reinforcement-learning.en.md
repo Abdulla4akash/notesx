@@ -43,7 +43,7 @@ An independent learner can treat the other robot as part of the environment and 
 
 <div data-cn-labs data-pagefind-ignore></div>
 
-Use a repeated one-state game. Each learner increases the probability of a sampled action in proportion to its advantage over an action-independent baseline. For a binary choice, write $I$ for the lift indicator, $p$ for its current probability and $R$ for the sampled reward. An illustrative increment proportional to $(I-p)R$ has mean $p(1-p)$ times the payoff difference between lifting and waiting. Subtracting a constant baseline from $R$ leaves that mean unchanged.
+Use a repeated one-state game. Each learner adjusts its action probability using the reward for a sampled action relative to an action-independent baseline. For a binary choice, write $I$ for the lift indicator, $p$ for its current probability and $R$ for the sampled reward. An illustrative increment proportional to $(I-p)R$ has mean $p(1-p)$ times the payoff difference between lifting and waiting. Subtracting a constant baseline from $R$ leaves that mean unchanged.
 
 The experiment applies this expected increment directly. With learning rate 0.15, the first learner updates according to
 

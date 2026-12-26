@@ -125,7 +125,7 @@ Another passage may supply the same information. Remove the group as well as eac
 5. <a id="ref-5"></a>Tengfei Shao, Asma Rezaei and Ali Reza Kamali. [Double counting in LLM evidence fusion: exact posteriors separate rule compliance from posterior gain](https://arxiv.org/abs/2611.27138). arXiv:2611.27138 (2026).
 6. <a id="ref-6"></a>Hoang-Loc Cao et al. [Replication or Corroboration? An Axiomatic Framework for Evidential Dependence in Multi-Agent Debate](https://arxiv.org/abs/2610.36151). arXiv:2610.36151 (2026).
 7. <a id="ref-7"></a>Deng Pan et al. [Context Attribution with Multi-Armed Bandit Optimization](https://aclanthology.org/2026.findings-acl.565/). Findings of the Association for Computational Linguistics: ACL 2026.
-8. <a id="ref-8"></a>Mohammad Albinhassan et al. [Learning and Enforcing Context-Sensitive Control for LLMs](https://aclanthology.org/2025.acl-srw.59/). Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 4: Student Research Workshop).
+8. <a id="ref-8"></a>Mohammad Albinhassan et al. [Learning and Enforcing Context-Sensitive Control for LLMs](https://aclanthology.org/2025.acl-srw.59/). ACL Student Research Workshop (2025).
 
 <div class="cn-end" data-pagefind-ignore><button type="button" hidden aria-pressed="false">Mark lesson complete</button><a href="#top">Back to top ↑</a></div>
 
