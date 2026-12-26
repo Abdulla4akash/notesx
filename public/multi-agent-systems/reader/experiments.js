@@ -124,4 +124,17 @@ export const labs = {
            line([[0.01, 0.01], [0.99, 0.99]], "alt", "Random flags")], [dot(e, r.precision)]));
     }
   },
+  8: {
+    title: "Defending a claim", model: "Grounded semantics",
+    controls: ["A → B", "B → C", "C → D", "D → E", "E → D"].map(edge => check("Attack " + edge)),
+    presets: [["Separate", 1, 1, 0, 1, 1], ["Connected", 1, 1, 1, 1, 1], ["No attacks", 0, 0, 0, 0, 0]],
+    view(...flags) {
+      const r = m.grounded(...flags), initial = m.grounded(1, 1, 0, 1, 1);
+      const list = state => Object.keys(r.states).filter(a => r.states[a] === state).join(", ") || "None";
+      const changed = Object.keys(r.states).filter(a => r.states[a] !== initial.states[a]);
+      return chart({ Grounded: list("in"), Rejected: list("out"), Open: list("open") },
+        "Changed since Separate: " + (changed.join(", ") || "none") + ".",
+        { type: "attacks", edges: r.edges, states: r.states });
+    }
+  },
 };

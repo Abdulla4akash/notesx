@@ -67,6 +67,28 @@ function graph(p, width, small) {
   return { svg: svg + key.svg, height: bottom + (key.height ? 58 + key.height : 51) };
 }
 
+function attacks(p, width) {
+  const right = width - 36, mid = width / 2;
+  const positions = { A: [36, 51], B: [mid, 51], C: [right, 51], D: [right, 167], E: [mid, 167] };
+  let svg = title("Attack graph");
+  for (const [a, b] of p.edges) {
+    const [x, y] = positions[a], [u, v] = positions[b];
+    const angle = Math.atan2(v - y, u - x) * 180 / Math.PI;
+    const offset = p.edges.some(([i, j]) => i === b && j === a) ? 6 : 0;
+    const length = Math.hypot(v - y, u - x) - 21;
+    svg += `<g transform="translate(${x} ${y}) rotate(${angle}) translate(0 ${offset})">` +
+      rule(21, 0, length, 0, colours.ink, 1.7) +
+      `<path d="M${length} 0 l-8 -4 v8z" fill="${colours.ink}"/></g>`;
+  }
+  for (const [a, [x, y]] of Object.entries(positions)) {
+    const state = p.states[a], paint = colours[state === "in" ? "main" : state === "out" ? "alt" : "guide"];
+    svg += `<circle cx="${x}" cy="${y}" r="19" fill="var(--surface)" stroke="${paint}" stroke-width="2"/>`;
+    svg += label(x, y + 5, a, "middle", 15, 650, paint);
+    svg += label(x, y + 35, state, "middle", 12, 550, paint);
+  }
+  return { svg, height: 212 };
+}
+
 const standaloneStyle = `<style>
 svg {--cn-a:#146b69;--cn-b:#a04421;--cn-ink:#19272d;--cn-dim:#4c5c63;--cn-rule:#d4dddc;--surface:#fff}
 @media(prefers-color-scheme:dark){svg{--cn-a:#80dcd3;--cn-b:#ffb28c;--cn-ink:#f0f2f2;--cn-dim:#bec9cd;--cn-rule:#3c4c54;--surface:#161c20}}
@@ -81,7 +103,7 @@ export function renderChart(lab, view, width = 720, standalone = false) {
     body += label(width - 4, 22, lab.model, "end", 14);
   }
   for (const p of view.panels) {
-    const pane = graph(p, width, view.panels.length > 1);
+    const pane = p.type === "attacks" ? attacks(p, width) : graph(p, width, view.panels.length > 1);
     body += `<g transform="translate(0 ${height})">${pane.svg}</g>`;
     height += pane.height + 5;
   }

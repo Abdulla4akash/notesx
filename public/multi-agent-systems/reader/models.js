@@ -50,3 +50,19 @@ export function judge(error, sensitivity, specificity) {
   const caught = error * sensitivity, falseAlarm = (1 - error) * (1 - specificity);
   return { precision: caught / (caught + falseAlarm), missed: error - caught, falseAlarm };
 }
+
+export function grounded(...flags) {
+  const nodes = [..."ABCDE"];
+  const edges = ["AB", "BC", "CD", "DE", "ED"].filter((_, i) => flags[i]).map(e => [...e]);
+  const targets = set => new Set(edges.filter(([a]) => set.has(a)).map(([, b]) => b));
+  let accepted = new Set();
+  for (;;) {
+    const defeated = targets(accepted);
+    const next = new Set(nodes.filter(b => edges.every(([a, c]) => c !== b || defeated.has(a))));
+    if (next.size === accepted.size) {
+      const states = Object.fromEntries(nodes.map(a => [a, accepted.has(a) ? "in" : defeated.has(a) ? "out" : "open"]));
+      return { edges, states, accepted: [...accepted] };
+    }
+    accepted = next;
+  }
+}
