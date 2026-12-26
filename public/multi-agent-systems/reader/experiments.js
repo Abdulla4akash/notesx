@@ -250,4 +250,17 @@ export const labs = {
            line([[0, threshold], [60, threshold]], "guide", "Indifference")]));
     }
   },
+  17: {
+    title: "Who still disagrees?", model: "Bounded confidence",
+    controls: [slider("Radius", 0, 0.7, 0.02), choice("Population", "Original", "Reflected"), slider("Rounds", 1, 12, 1)],
+    presets: [["Two camps", 0.1, 0, 4], ["Reflected", 0.1, 1, 4], ["All listen", 0.7, 1, 4]],
+    view(radius, mirror, rounds) {
+      const r = m.opinions(radius, mirror, rounds);
+      const paths = grid(5, i => line(r.history.map((row, t) => [t, row[i]]), i < 3 ? "main" : "alt"));
+      return chart({ Clusters: r.clusters, "Yes votes": r.yes + " of 5", Majority: r.yes >= 3 ? "Yes" : "No" },
+        "Each path is one opinion. Coincident paths count as one cluster at the selected round.",
+        panel("Round", "Support for the proposal", grid(rounds + 1, i => i).filter(i => rounds <= 6 || !(i % 2) || i === rounds),
+          unit, [...paths, line([[0, 0.5], [rounds, 0.5]], "guide", "Vote threshold")]));
+    }
+  },
 };

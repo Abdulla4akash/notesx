@@ -128,3 +128,17 @@ export function coordinate(a, b, penalty, steps = 60) {
   }
   return history;
 }
+
+export function opinions(radius, mirror, rounds) {
+  let values = [0.12, 0.2, 0.28, 0.72, 0.78].map(x => mirror ? 0.84 - x : x);
+  const history = [values];
+  for (let t = 0; t < rounds; t++) {
+    values = values.map(x => {
+      const near = values.filter(y => Math.abs(x - y) <= radius + 1e-12);
+      return near.reduce((sum, y) => sum + y, 0) / near.length;
+    });
+    history.push(values);
+  }
+  const clusters = new Set(values.map(x => x.toFixed(9))).size;
+  return { history, clusters, yes: values.filter(x => x > 0.5 + 1e-12).length };
+}
