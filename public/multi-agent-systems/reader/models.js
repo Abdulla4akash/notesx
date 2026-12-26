@@ -103,3 +103,11 @@ export function delivery(n, share, attempts, chain) {
   const link = 1 - (1 - share) ** attempts;
   return link ** (chain ? n - 1 : 1);
 }
+
+export function information(prior, accuracy, cost) {
+  const current = Math.max(prior, 1 - prior);
+  const positive = Math.max(prior * accuracy, (1 - prior) * (1 - accuracy));
+  const negative = Math.max(prior * (1 - accuracy), (1 - prior) * accuracy);
+  const sample = Math.max(0, positive + negative - current);
+  return { perfect: 1 - current, sample, net: sample - cost };
+}

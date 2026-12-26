@@ -206,4 +206,18 @@ export const labs = {
            line([[2, prob(2, 0)], [9, prob(9, 0)]], "alt", "Open")], [dot(n, prob(n, chain), "ink")]));
     }
   },
+  14: {
+    title: "Buy the test?", model: "One point for success",
+    controls: [slider("Prior", 0, 1, 0.05), slider("Test accuracy", 0.5, 1, 0.05), slider("Price", 0, 0.5, 0.025)],
+    presets: [["Inspect", 0.7, 0.85, 0.05], ["Too sure", 0.9, 0.8, 0.05], ["Free", 0.5, 1, 0]],
+    view(p, r, cost) {
+      const v = m.information(p, r, cost);
+      const region = r - cost > 0.5 + 1e-9 ? "Buy for priors strictly between " + fmt(1 - r + cost, 3) +
+        " and " + fmt(r - cost, 3) + "." : "No prior gives a strict gain.";
+      return chart({ Perfect: fmt(v.perfect, 3), Sample: fmt(v.sample, 3), Net: fmt(v.net, 3) }, region,
+        panel("Prior probability", "Value before cost", unit, [0, 0.1, 0.2, 0.3, 0.4, 0.5],
+          [line(sample(0, 1, x => m.information(x, r, cost).sample, 40), "main", "Value"),
+           line([[0, cost], [1, cost]], "alt", "Price")], [dot(p, v.sample)]));
+    }
+  },
 };
